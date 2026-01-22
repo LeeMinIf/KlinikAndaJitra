@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Klinik Anda 24 Jam Jitra - Tempah Temujanji</title>
+    <title>Klinik Anda 24 Jam Jitra</title>
+    <link rel="icon" type="image/png" href="logo/1.png">
+    <link rel="apple-touch-icon" href="logo/1.png">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -51,6 +53,10 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Hero Navigation Arrows -->
+            <button class="hero-nav hero-prev" id="hero-prev">&#10094;</button>
+            <button class="hero-nav hero-next" id="hero-next">&#10095;</button>
 
             <div class="hero-dots">
                 <span class="dot active"></span>
@@ -548,6 +554,18 @@
         </svg>
         <span class="whatsapp-tooltip">Chat dengan kami!</span>
     </a>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightbox-close">&times;</button>
+        <button class="lightbox-nav lightbox-prev" id="lightbox-prev">&#10094;</button>
+        <button class="lightbox-nav lightbox-next" id="lightbox-next">&#10095;</button>
+        <div class="lightbox-content">
+            <img src="" alt="" id="lightbox-img">
+            <p class="lightbox-caption" id="lightbox-caption"></p>
+            <p class="lightbox-counter" id="lightbox-counter"></p>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>

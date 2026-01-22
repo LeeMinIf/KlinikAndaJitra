@@ -164,6 +164,24 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    // Hero navigation arrows
+    const heroPrevBtn = document.getElementById('hero-prev');
+    const heroNextBtn = document.getElementById('hero-next');
+
+    if (heroPrevBtn) {
+        heroPrevBtn.addEventListener('click', function() {
+            prevSlide();
+            resetAutoSlide();
+        });
+    }
+
+    if (heroNextBtn) {
+        heroNextBtn.addEventListener('click', function() {
+            nextSlide();
+            resetAutoSlide();
+        });
+    }
+
     // Touch/Swipe & Mouse Drag support untuk hero slides
     const heroSlides = document.querySelector('.hero-slides');
     let startX = 0;
@@ -310,5 +328,121 @@ document.addEventListener('DOMContentLoaded', function() {
             // Toggle current item
             item.classList.toggle('active');
         });
+    });
+
+    // Gallery Lightbox dengan Album
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
+    const lightboxCounter = document.getElementById('lightbox-counter');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    let currentAlbumIndex = 0;
+    let currentImageInAlbum = 0;
+
+    // Album untuk setiap gallery item (3 gambar setiap satu)
+    // Nanti boleh tukar nama fail bila ada gambar sebenar
+    const galleryAlbums = [
+        {
+            title: 'Ruang Menunggu',
+            images: ['img/2.png', 'img/2.png', 'img/2.png']
+        },
+        {
+            title: 'Pemandangan Luar',
+            images: ['img/1.png', 'img/1.png', 'img/1.png']
+        },
+        {
+            title: 'Kaunter Pendaftaran',
+            images: ['img/3.png', 'img/3.png', 'img/3.png']
+        },
+        {
+            title: 'Bilik Konsultasi',
+            images: ['img/4.png', 'img/4.png', 'img/4.png']
+        },
+        {
+            title: 'Bilik Rawatan',
+            images: ['img/5.png', 'img/5.png', 'img/5.png']
+        },
+        {
+            title: 'Kaunter Farmasi',
+            images: ['img/6.png', 'img/6.png', 'img/6.png']
+        },
+        {
+            title: 'Bilik Farmasi',
+            images: ['img/7.png', 'img/7.png', 'img/7.png']
+        }
+    ];
+
+    // Open lightbox dengan album tertentu
+    function openLightbox(albumIndex) {
+        currentAlbumIndex = albumIndex;
+        currentImageInAlbum = 0;
+        updateLightboxImage();
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    // Close lightbox
+    function closeLightbox() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // Update lightbox image
+    function updateLightboxImage() {
+        const album = galleryAlbums[currentAlbumIndex];
+        const imageSrc = album.images[currentImageInAlbum];
+        lightboxImg.src = imageSrc;
+        lightboxImg.alt = album.title;
+        lightboxCaption.textContent = album.title;
+        lightboxCounter.textContent = (currentImageInAlbum + 1) + ' / ' + album.images.length;
+    }
+
+    // Next image dalam album sahaja
+    function nextImage() {
+        const album = galleryAlbums[currentAlbumIndex];
+        currentImageInAlbum++;
+        if (currentImageInAlbum >= album.images.length) {
+            currentImageInAlbum = 0;
+        }
+        updateLightboxImage();
+    }
+
+    // Previous image dalam album sahaja
+    function prevImage() {
+        const album = galleryAlbums[currentAlbumIndex];
+        currentImageInAlbum--;
+        if (currentImageInAlbum < 0) {
+            currentImageInAlbum = album.images.length - 1;
+        }
+        updateLightboxImage();
+    }
+
+    // Click on gallery items
+    galleryItems.forEach(function(item, index) {
+        item.addEventListener('click', function() {
+            openLightbox(index);
+        });
+    });
+
+    // Close button only
+    lightboxClose.addEventListener('click', closeLightbox);
+
+    // Navigation buttons
+    lightboxNext.addEventListener('click', nextImage);
+    lightboxPrev.addEventListener('click', prevImage);
+
+    // Keyboard navigation (arrow keys only, no Escape)
+    document.addEventListener('keydown', function(e) {
+        if (!lightbox.classList.contains('active')) return;
+
+        if (e.key === 'ArrowRight') {
+            nextImage();
+        } else if (e.key === 'ArrowLeft') {
+            prevImage();
+        }
     });
 });
