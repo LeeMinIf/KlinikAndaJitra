@@ -445,4 +445,76 @@ document.addEventListener('DOMContentLoaded', function() {
             prevImage();
         }
     });
+
+    // Features Pill Autoplay with Progress Animation
+    const featureItems = document.querySelectorAll('.feature-item');
+    let currentFeature = 0;
+    const featureInterval = 5000; // 5 seconds (sama dengan CSS animation duration)
+    let featureAutoplay;
+
+    function resetAnimation(element) {
+        // Force restart animation dengan remove dan add class
+        element.classList.remove('active');
+
+        // Reset progress bar dan text overlay animations
+        const progressBar = element.querySelector('.progress-bar');
+        const contentWhite = element.querySelector('.feature-content-white');
+
+        if (progressBar) {
+            progressBar.style.animation = 'none';
+            progressBar.offsetHeight; // Force reflow
+            progressBar.style.animation = '';
+        }
+
+        if (contentWhite) {
+            contentWhite.style.animation = 'none';
+            contentWhite.offsetHeight; // Force reflow
+            contentWhite.style.animation = '';
+        }
+
+        void element.offsetWidth; // Force reflow
+        element.classList.add('active');
+    }
+
+    function nextFeature() {
+        // Remove active from current
+        featureItems[currentFeature].classList.remove('active');
+
+        // Move to next
+        currentFeature++;
+        if (currentFeature >= featureItems.length) {
+            currentFeature = 0;
+        }
+
+        // Add active to new current (animation akan start automatically)
+        featureItems[currentFeature].classList.add('active');
+    }
+
+    // Start autoplay
+    function startFeatureAutoplay() {
+        if (featureItems.length > 0) {
+            // Reset animation untuk first item
+            resetAnimation(featureItems[currentFeature]);
+            featureAutoplay = setInterval(nextFeature, featureInterval);
+        }
+    }
+
+    startFeatureAutoplay();
+
+    // Click on feature item to select it
+    featureItems.forEach(function(item, index) {
+        item.addEventListener('click', function() {
+            // Clear interval dan restart
+            clearInterval(featureAutoplay);
+
+            featureItems[currentFeature].classList.remove('active');
+            currentFeature = index;
+
+            // Reset animation for clicked item
+            resetAnimation(item);
+
+            // Restart autoplay
+            featureAutoplay = setInterval(nextFeature, featureInterval);
+        });
+    });
 });
