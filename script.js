@@ -19,14 +19,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // CTA button click handler
-    const ctaButton = document.querySelector('.btn-cta');
-    if (ctaButton) {
-        ctaButton.addEventListener('click', function() {
-            alert('Fungsi tempahan akan datang tidak lama lagi!');
-        });
-    }
-
     // Hero Autoslide
     const slides = document.querySelectorAll('.hero-slide');
     const dots = document.querySelectorAll('.hero-dots .dot');
@@ -476,6 +468,25 @@ document.addEventListener('DOMContentLoaded', function() {
         element.classList.add('active');
     }
 
+    // Tab content elements
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    function showTabContent(index) {
+        // Hide all tab contents
+        tabContents.forEach(function(tab) {
+            tab.classList.remove('active');
+        });
+
+        // Show corresponding tab content
+        if (index === 0) {
+            var kenapaKami = document.querySelector('.tab-kenapa-kami');
+            if (kenapaKami) kenapaKami.classList.add('active');
+        } else if (index === 1) {
+            var penyerahanBorang = document.querySelector('.tab-penyerahan-borang');
+            if (penyerahanBorang) penyerahanBorang.classList.add('active');
+        }
+    }
+
     function nextFeature() {
         // Remove active from current
         featureItems[currentFeature].classList.remove('active');
@@ -488,18 +499,23 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // Add active to new current (animation akan start automatically)
         featureItems[currentFeature].classList.add('active');
+
+        // Show corresponding tab content
+        showTabContent(currentFeature);
     }
 
     // Start autoplay
+    let featureAutoplayStarted = false;
     function startFeatureAutoplay() {
-        if (featureItems.length > 0) {
+        if (featureItems.length > 0 && !featureAutoplayStarted) {
+            featureAutoplayStarted = true;
             // Reset animation untuk first item
             resetAnimation(featureItems[currentFeature]);
             featureAutoplay = setInterval(nextFeature, featureInterval);
         }
     }
 
-    startFeatureAutoplay();
+    // Don't start autoplay immediately - wait for scroll
 
     // Click on feature item to select it
     featureItems.forEach(function(item, index) {
@@ -513,8 +529,667 @@ document.addEventListener('DOMContentLoaded', function() {
             // Reset animation for clicked item
             resetAnimation(item);
 
+            // Show corresponding tab content
+            showTabContent(currentFeature);
+
             // Restart autoplay
             featureAutoplay = setInterval(nextFeature, featureInterval);
         });
     });
+
+    // ===== TESTIMONIAL SLIDER (Infinite Loop) =====
+    const testimonialTrack = document.querySelector('.testimonial-track');
+    const testimonialCards = document.querySelectorAll('.testimonial-card');
+    const testimonialPrev = document.getElementById('testimonial-prev');
+    const testimonialNext = document.getElementById('testimonial-next');
+    const testimonialDotsContainer = document.querySelector('.testimonial-dots');
+
+    if (testimonialTrack && testimonialCards.length > 0) {
+        let currentTestimonial = 0;
+        let cardsPerView = 3;
+        let totalSlides = Math.ceil(testimonialCards.length / cardsPerView);
+        let isTransitioning = false;
+
+        // Clone cards untuk infinite loop
+        function setupInfiniteLoop() {
+            // Clone first set of cards dan tambah di hujung
+            for (let i = 0; i < cardsPerView; i++) {
+                if (testimonialCards[i]) {
+                    const clone = testimonialCards[i].cloneNode(true);
+                    clone.classList.add('clone');
+                    testimonialTrack.appendChild(clone);
+                }
+            }
+        }
+
+        setupInfiniteLoop();
+
+        // Update cards per view based on screen size
+        function updateCardsPerView() {
+            const oldCardsPerView = cardsPerView;
+            if (window.innerWidth <= 768) {
+                cardsPerView = 1;
+            } else if (window.innerWidth <= 1024) {
+                cardsPerView = 2;
+            } else {
+                cardsPerView = 3;
+            }
+            totalSlides = Math.ceil(testimonialCards.length / cardsPerView);
+
+            // Rebuild clones bila cardsPerView berubah
+            if (oldCardsPerView !== cardsPerView) {
+                // Remove old clones
+                const clones = testimonialTrack.querySelectorAll('.clone');
+                clones.forEach(function(clone) { clone.remove(); });
+
+                // Add new clones
+                for (let i = 0; i < cardsPerView; i++) {
+                    if (testimonialCards[i]) {
+                        const clone = testimonialCards[i].cloneNode(true);
+                        clone.classList.add('clone');
+                        testimonialTrack.appendChild(clone);
+                    }
+                }
+            }
+
+            createDots();
+            goToSlide(Math.min(currentTestimonial, totalSlides - 1), true);
+        }
+
+        // Create dots
+        function createDots() {
+            testimonialDotsContainer.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('span');
+                dot.classList.add('dot');
+                if (i === currentTestimonial) dot.classList.add('active');
+                dot.addEventListener('click', function() {
+                    if (!isTransitioning) {
+                        goToSlide(i);
+                    }
+                });
+                testimonialDotsContainer.appendChild(dot);
+            }
+        }
+
+        // Get card width
+        function getCardWidth() {
+            return testimonialCards[0].offsetWidth + 24; // width + gap (1.5rem = 24px)
+        }
+
+        // Go to slide
+        function goToSlide(index, skipTransition) {
+            currentTestimonial = index;
+            const cardWidth = getCardWidth();
+            const offset = index * cardsPerView * cardWidth;
+
+            if (skipTransition) {
+                testimonialTrack.style.transition = 'none';
+            } else {
+                testimonialTrack.style.transition = 'transform 0.5s ease';
+            }
+
+            testimonialTrack.style.transform = 'translateX(-' + offset + 'px)';
+
+            // Update dots
+            const dots = testimonialDotsContainer.querySelectorAll('.dot');
+            dots.forEach(function(dot, i) {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        // Next slide dengan infinite loop
+        function nextTestimonialSlide() {
+            if (isTransitioning) return;
+
+            currentTestimonial++;
+            const cardWidth = getCardWidth();
+            const offset = currentTestimonial * cardsPerView * cardWidth;
+
+            testimonialTrack.style.transition = 'transform 0.5s ease';
+            testimonialTrack.style.transform = 'translateX(-' + offset + 'px)';
+
+            // Update dots (wrap around untuk visual)
+            const dots = testimonialDotsContainer.querySelectorAll('.dot');
+            const visualIndex = currentTestimonial >= totalSlides ? 0 : currentTestimonial;
+            dots.forEach(function(dot, i) {
+                dot.classList.toggle('active', i === visualIndex);
+            });
+
+            // Bila sampai clone, reset ke awal tanpa animation
+            if (currentTestimonial >= totalSlides) {
+                isTransitioning = true;
+                setTimeout(function() {
+                    testimonialTrack.style.transition = 'none';
+                    currentTestimonial = 0;
+                    testimonialTrack.style.transform = 'translateX(0px)';
+                    isTransitioning = false;
+                }, 500);
+            }
+        }
+
+        // Previous slide dengan infinite loop
+        function prevTestimonialSlide() {
+            if (isTransitioning) return;
+
+            currentTestimonial--;
+
+            if (currentTestimonial < 0) {
+                // Jump ke clone position dulu (tanpa animation)
+                isTransitioning = true;
+                const cardWidth = getCardWidth();
+                const cloneOffset = totalSlides * cardsPerView * cardWidth;
+
+                testimonialTrack.style.transition = 'none';
+                testimonialTrack.style.transform = 'translateX(-' + cloneOffset + 'px)';
+
+                // Force reflow
+                testimonialTrack.offsetHeight;
+
+                // Kemudian animate ke slide terakhir
+                currentTestimonial = totalSlides - 1;
+                const offset = currentTestimonial * cardsPerView * cardWidth;
+
+                testimonialTrack.style.transition = 'transform 0.5s ease';
+                testimonialTrack.style.transform = 'translateX(-' + offset + 'px)';
+
+                setTimeout(function() {
+                    isTransitioning = false;
+                }, 500);
+            } else {
+                goToSlide(currentTestimonial);
+            }
+
+            // Update dots
+            const dots = testimonialDotsContainer.querySelectorAll('.dot');
+            const visualIndex = currentTestimonial < 0 ? totalSlides - 1 : currentTestimonial;
+            dots.forEach(function(dot, i) {
+                dot.classList.toggle('active', i === visualIndex);
+            });
+        }
+
+        // Event listeners
+        if (testimonialNext) {
+            testimonialNext.addEventListener('click', function() {
+                if (!isTransitioning) {
+                    nextTestimonialSlide();
+                    resetAutoplay();
+                }
+            });
+        }
+        if (testimonialPrev) {
+            testimonialPrev.addEventListener('click', function() {
+                if (!isTransitioning) {
+                    prevTestimonialSlide();
+                    resetAutoplay();
+                }
+            });
+        }
+
+        // Initialize
+        updateCardsPerView();
+        window.addEventListener('resize', updateCardsPerView);
+
+        // Auto slide testimonials
+        let testimonialAutoplay = setInterval(nextTestimonialSlide, 5000);
+
+        function resetAutoplay() {
+            clearInterval(testimonialAutoplay);
+            testimonialAutoplay = setInterval(nextTestimonialSlide, 5000);
+        }
+
+        // Pause on hover
+        testimonialTrack.addEventListener('mouseenter', function() {
+            clearInterval(testimonialAutoplay);
+        });
+
+        testimonialTrack.addEventListener('mouseleave', function() {
+            if (!isTestimonialDragging) {
+                testimonialAutoplay = setInterval(nextTestimonialSlide, 5000);
+            }
+        });
+
+        // ===== DRAG/SWIPE FUNCTIONALITY =====
+        let testimonialStartX = 0;
+        let testimonialCurrentX = 0;
+        let isTestimonialDragging = false;
+        let testimonialDragOffset = 0;
+        const testimonialMinSwipe = 50;
+
+        // Get current translate position
+        function getCurrentTranslate() {
+            const style = window.getComputedStyle(testimonialTrack);
+            const matrix = new DOMMatrixReadOnly(style.transform);
+            return matrix.m41;
+        }
+
+        // Start drag
+        function startTestimonialDrag(x) {
+            if (isTransitioning) return;
+            isTestimonialDragging = true;
+            testimonialStartX = x;
+            testimonialCurrentX = x;
+            testimonialDragOffset = getCurrentTranslate();
+            testimonialTrack.style.transition = 'none';
+            testimonialTrack.style.cursor = 'grabbing';
+            clearInterval(testimonialAutoplay);
+        }
+
+        // During drag
+        function duringTestimonialDrag(x) {
+            if (!isTestimonialDragging) return;
+            testimonialCurrentX = x;
+            const deltaX = testimonialCurrentX - testimonialStartX;
+            testimonialTrack.style.transform = 'translateX(' + (testimonialDragOffset + deltaX) + 'px)';
+        }
+
+        // End drag
+        function endTestimonialDrag() {
+            if (!isTestimonialDragging) return;
+            isTestimonialDragging = false;
+            testimonialTrack.style.transition = 'transform 0.5s ease';
+            testimonialTrack.style.cursor = 'grab';
+
+            const deltaX = testimonialCurrentX - testimonialStartX;
+
+            if (Math.abs(deltaX) > testimonialMinSwipe) {
+                if (deltaX < 0) {
+                    nextTestimonialSlide();
+                } else {
+                    prevTestimonialSlide();
+                }
+            } else {
+                goToSlide(currentTestimonial);
+            }
+
+            resetAutoplay();
+        }
+
+        // Touch events (mobile)
+        testimonialTrack.addEventListener('touchstart', function(e) {
+            startTestimonialDrag(e.changedTouches[0].screenX);
+        }, { passive: true });
+
+        testimonialTrack.addEventListener('touchmove', function(e) {
+            duringTestimonialDrag(e.changedTouches[0].screenX);
+        }, { passive: true });
+
+        testimonialTrack.addEventListener('touchend', function() {
+            endTestimonialDrag();
+        }, { passive: true });
+
+        // Mouse events (desktop)
+        testimonialTrack.addEventListener('mousedown', function(e) {
+            e.preventDefault();
+            startTestimonialDrag(e.screenX);
+        });
+
+        testimonialTrack.addEventListener('mousemove', function(e) {
+            if (!isTestimonialDragging) return;
+            e.preventDefault();
+            duringTestimonialDrag(e.screenX);
+        });
+
+        testimonialTrack.addEventListener('mouseup', function() {
+            endTestimonialDrag();
+        });
+
+        testimonialTrack.addEventListener('mouseleave', function() {
+            if (isTestimonialDragging) {
+                endTestimonialDrag();
+            }
+        });
+
+        // Set grab cursor
+        testimonialTrack.style.cursor = 'grab';
+    }
+
+    // ===== SCROLL ANIMATION FOR BADGES =====
+    const trustBadge = document.querySelector('.trust-badge');
+    const servicesBadge = document.querySelector('.services-badge');
+    const testimonialBadge = document.querySelector('.testimonial-badge');
+    let counterAnimated = false;
+
+    // Counter animation function
+    function animateCounter(element) {
+        const target = parseInt(element.getAttribute('data-target'));
+        const duration = 4000; // 4 seconds
+        const startTime = performance.now();
+
+        function updateCounter(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+
+            // Easing function for smooth effect
+            const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+            const current = Math.floor(easeOutQuart * target);
+
+            element.textContent = current;
+
+            if (progress < 1) {
+                requestAnimationFrame(updateCounter);
+            } else {
+                element.textContent = target;
+            }
+        }
+
+        requestAnimationFrame(updateCounter);
+    }
+
+    // Features pill element
+    const featuresPill = document.querySelector('.features-pill');
+
+    function checkBadgeVisibility() {
+        // Trust badge (hero section)
+        if (trustBadge) {
+            const trustRect = trustBadge.getBoundingClientRect();
+            if (trustRect.top < window.innerHeight * 0.85 && trustRect.bottom > 0) {
+                trustBadge.classList.add('animate');
+
+                // Start counter animation
+                if (!counterAnimated) {
+                    const counter = trustBadge.querySelector('.counter');
+                    if (counter) {
+                        animateCounter(counter);
+                        counterAnimated = true;
+                    }
+                }
+            }
+        }
+
+        // Features pill - start autoplay when visible
+        if (featuresPill && !featureAutoplayStarted) {
+            const featuresRect = featuresPill.getBoundingClientRect();
+            if (featuresRect.top < window.innerHeight * 0.85 && featuresRect.bottom > 0) {
+                startFeatureAutoplay();
+            }
+        }
+
+        // Services badge
+        if (servicesBadge) {
+            const servicesRect = servicesBadge.getBoundingClientRect();
+            if (servicesRect.top < window.innerHeight * 0.85 && servicesRect.bottom > 0) {
+                servicesBadge.classList.add('animate');
+            }
+        }
+
+        // Testimonial badge
+        if (testimonialBadge) {
+            const testimonialRect = testimonialBadge.getBoundingClientRect();
+            if (testimonialRect.top < window.innerHeight * 0.85 && testimonialRect.bottom > 0) {
+                testimonialBadge.classList.add('animate');
+            }
+        }
+    }
+
+    // Check on scroll
+    window.addEventListener('scroll', checkBadgeVisibility);
+
+    // Check on load (in case already in view)
+    checkBadgeVisibility();
+});
+
+// ===== LEGAL MODAL =====
+const legalContent = {
+    privacy: {
+        title: 'Dasar Privasi',
+        content: `
+            <p class="legal-date"><strong>Kemas kini terakhir:</strong> Januari 2026</p>
+
+            <h3>1. Pengenalan</h3>
+            <p>Klinik Anda 24 Jam Jitra ("kami", "klinik") komited untuk melindungi privasi dan kerahsiaan maklumat peribadi anda. Dasar Privasi ini menerangkan bagaimana kami mengumpul, menggunakan, mendedahkan dan melindungi maklumat peribadi anda.</p>
+
+            <h3>2. Maklumat Yang Kami Kumpul</h3>
+            <p>Kami mengumpul maklumat peribadi yang anda berikan secara langsung kepada kami, termasuk:</p>
+            <ul>
+                <li><strong>Maklumat Peribadi:</strong> Nama penuh, nombor kad pengenalan, tarikh lahir, jantina, alamat, nombor telefon dan alamat emel.</li>
+                <li><strong>Maklumat Kesihatan:</strong> Sejarah perubatan, diagnosis, rawatan, preskripsi ubat, keputusan ujian makmal dan rekod kesihatan lain.</li>
+                <li><strong>Maklumat Kewangan:</strong> Maklumat insurans, butiran pembayaran dan rekod bil.</li>
+                <li><strong>Maklumat Temujanji:</strong> Tarikh, masa dan jenis perkhidmatan yang ditempah.</li>
+            </ul>
+
+            <h3>3. Penggunaan Maklumat</h3>
+            <p>Maklumat peribadi anda digunakan untuk:</p>
+            <ul>
+                <li>Menyediakan perkhidmatan rawatan perubatan</li>
+                <li>Menguruskan temujanji dan rekod pesakit</li>
+                <li>Memproses pembayaran dan tuntutan insurans</li>
+                <li>Berkomunikasi mengenai rawatan dan peringatan temujanji</li>
+                <li>Mematuhi keperluan undang-undang dan peraturan</li>
+            </ul>
+
+            <h3>4. Pendedahan Maklumat</h3>
+            <p>Kami mungkin mendedahkan maklumat peribadi anda kepada:</p>
+            <ul>
+                <li><strong>Penyedia Perkhidmatan Kesihatan:</strong> Doktor, jururawat dan kakitangan perubatan yang terlibat dalam rawatan anda.</li>
+                <li><strong>Syarikat Insurans:</strong> Untuk memproses tuntutan insurans dengan kebenaran anda.</li>
+                <li><strong>Pihak Berkuasa:</strong> Apabila dikehendaki oleh undang-undang atau untuk melindungi kepentingan kesihatan awam.</li>
+            </ul>
+
+            <h3>5. Keselamatan Maklumat</h3>
+            <p>Kami mengambil langkah-langkah keselamatan yang sewajarnya untuk melindungi maklumat peribadi anda daripada akses tanpa kebenaran, pengubahsuaian, pendedahan atau pemusnahan.</p>
+
+            <h3>6. Hak Anda</h3>
+            <p>Anda mempunyai hak untuk:</p>
+            <ul>
+                <li>Mengakses rekod perubatan anda</li>
+                <li>Meminta pembetulan maklumat yang tidak tepat</li>
+                <li>Menarik balik kebenaran untuk penggunaan maklumat tertentu</li>
+                <li>Meminta salinan rekod perubatan anda</li>
+            </ul>
+
+            <h3>7. Hubungi Kami</h3>
+            <p>Untuk sebarang pertanyaan mengenai Dasar Privasi ini:</p>
+            <p><strong>Klinik Anda 24 Jam Jitra</strong><br>
+            No 75 & 75 Atas, Jalan Tanah Merah,<br>
+            Taman Sri Halban, 06000 Jitra, Kedah<br>
+            Telefon: 04-714 0771<br>
+            E-mel: klinikandajitra@gmail.com</p>
+        `
+    },
+    terms: {
+        title: 'Terma Perkhidmatan',
+        content: `
+            <p class="legal-date"><strong>Kemas kini terakhir:</strong> Januari 2026</p>
+
+            <h3>1. Pengenalan</h3>
+            <p>Terma Perkhidmatan ini ("Terma") mengawal penggunaan perkhidmatan yang disediakan oleh Klinik Anda 24 Jam Jitra. Dengan menggunakan perkhidmatan kami, anda bersetuju untuk mematuhi Terma ini.</p>
+
+            <h3>2. Perkhidmatan Kami</h3>
+            <p>Klinik Anda 24 Jam Jitra menyediakan pelbagai perkhidmatan kesihatan termasuk:</p>
+            <ul>
+                <li>Rawatan kecemasan 24 jam</li>
+                <li>Pemeriksaan kesihatan umum</li>
+                <li>Perkhidmatan makmal dan diagnostik</li>
+                <li>Penjagaan kesihatan ibu dan anak</li>
+                <li>Perkhidmatan ultrasound</li>
+                <li>Prosedur pembedahan kecil</li>
+            </ul>
+
+            <h3>3. Temujanji</h3>
+            <ul>
+                <li>Temujanji boleh dibuat melalui laman web, telefon atau WhatsApp.</li>
+                <li>Sila hadir 10-15 minit sebelum waktu temujanji untuk pendaftaran.</li>
+                <li>Jika anda tidak dapat hadir, sila maklumkan sekurang-kurangnya 2 jam sebelum waktu temujanji.</li>
+                <li>Walk-in dialu-alukan tertakluk kepada ketersediaan.</li>
+            </ul>
+
+            <h3>4. Pembayaran</h3>
+            <ul>
+                <li>Pembayaran perlu dibuat selepas setiap rawatan atau perkhidmatan.</li>
+                <li>Kami menerima tunai, kad kredit/debit dan e-wallet (Touch 'n Go, GrabPay, Boost).</li>
+                <li>Tuntutan insurans dan panel korporat tertakluk kepada terma dan syarat masing-masing.</li>
+            </ul>
+
+            <h3>5. Tanggungjawab Pesakit</h3>
+            <p>Sebagai pesakit, anda bertanggungjawab untuk:</p>
+            <ul>
+                <li>Memberikan maklumat peribadi dan perubatan yang tepat dan lengkap.</li>
+                <li>Memaklumkan sebarang alahan atau reaksi ubat yang diketahui.</li>
+                <li>Mengikuti arahan rawatan dan preskripsi yang diberikan.</li>
+                <li>Membuat pembayaran mengikut terma yang ditetapkan.</li>
+            </ul>
+
+            <h3>6. Had Liabiliti</h3>
+            <ul>
+                <li>Kami berusaha memberikan rawatan perubatan yang terbaik, namun hasil rawatan tidak dapat dijamin.</li>
+                <li>Kami tidak bertanggungjawab ke atas komplikasi yang timbul akibat ketidakpatuhan pesakit terhadap arahan rawatan.</li>
+            </ul>
+
+            <h3>7. Sijil Perubatan (MC)</h3>
+            <ul>
+                <li>Sijil perubatan dikeluarkan berdasarkan penilaian klinikal doktor.</li>
+                <li>MC hanya dikeluarkan untuk keadaan kesihatan yang sah.</li>
+            </ul>
+
+            <h3>8. Hubungi Kami</h3>
+            <p><strong>Klinik Anda 24 Jam Jitra</strong><br>
+            No 75 & 75 Atas, Jalan Tanah Merah,<br>
+            Taman Sri Halban, 06000 Jitra, Kedah<br>
+            Telefon: 04-714 0771<br>
+            E-mel: klinikandajitra@gmail.com</p>
+        `
+    },
+    settings: {
+        title: 'Tetapan Privasi',
+        content: `
+            <p class="legal-date">Urus pilihan privasi anda</p>
+
+            <h3>Pilihan Privasi Anda</h3>
+            <p>Di Klinik Anda 24 Jam Jitra, kami menghormati hak privasi anda. Bahagian ini membolehkan anda mengurus bagaimana maklumat anda digunakan.</p>
+
+            <h3>Tetapan Kuki</h3>
+            <div class="privacy-toggle-group">
+                <div class="privacy-toggle-item">
+                    <div class="privacy-toggle-info">
+                        <strong>Kuki Penting</strong>
+                        <span>Diperlukan untuk fungsi asas laman web. Tidak boleh dimatikan.</span>
+                    </div>
+                    <label class="toggle-switch disabled">
+                        <input type="checkbox" checked disabled>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="privacy-toggle-item">
+                    <div class="privacy-toggle-info">
+                        <strong>Kuki Analitik</strong>
+                        <span>Membantu kami memahami bagaimana pelawat menggunakan laman web.</span>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="modalAnalyticsCookies">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="privacy-toggle-item">
+                    <div class="privacy-toggle-info">
+                        <strong>Kuki Pemasaran</strong>
+                        <span>Digunakan untuk memaparkan iklan yang relevan dengan minat anda.</span>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="modalMarketingCookies">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <h3>Tetapan Komunikasi</h3>
+            <div class="privacy-toggle-group">
+                <div class="privacy-toggle-item">
+                    <div class="privacy-toggle-info">
+                        <strong>Peringatan Temujanji</strong>
+                        <span>Terima peringatan SMS/WhatsApp mengenai temujanji anda.</span>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="modalAppointmentReminders" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="privacy-toggle-item">
+                    <div class="privacy-toggle-info">
+                        <strong>Promosi dan Tawaran</strong>
+                        <span>Terima maklumat tentang promosi kesihatan dan tawaran istimewa.</span>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="modalPromotions">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="privacy-save-section">
+                <button class="btn-save-privacy" onclick="saveModalPrivacySettings()">Simpan Tetapan</button>
+            </div>
+
+            <h3>Hak Anda</h3>
+            <p>Anda mempunyai hak untuk mengakses, membetulkan atau memadamkan data peribadi anda. Untuk sebarang permintaan, sila hubungi kami di <strong>klinikandajitra@gmail.com</strong></p>
+        `
+    }
+};
+
+function openLegalModal(type) {
+    const modal = document.getElementById('legalModal');
+    const title = document.getElementById('legalModalTitle');
+    const body = document.getElementById('legalModalBody');
+
+    if (legalContent[type]) {
+        title.textContent = legalContent[type].title;
+        body.innerHTML = legalContent[type].content;
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+
+        // Load saved settings for privacy settings modal
+        if (type === 'settings') {
+            loadModalPrivacySettings();
+        }
+    }
+}
+
+function closeLegalModal() {
+    const modal = document.getElementById('legalModal');
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function loadModalPrivacySettings() {
+    const analyticsCookies = localStorage.getItem('analyticsCookies');
+    const marketingCookies = localStorage.getItem('marketingCookies');
+    const appointmentReminders = localStorage.getItem('appointmentReminders');
+    const promotions = localStorage.getItem('promotions');
+
+    if (document.getElementById('modalAnalyticsCookies')) {
+        document.getElementById('modalAnalyticsCookies').checked = analyticsCookies === 'true';
+    }
+    if (document.getElementById('modalMarketingCookies')) {
+        document.getElementById('modalMarketingCookies').checked = marketingCookies === 'true';
+    }
+    if (document.getElementById('modalAppointmentReminders')) {
+        document.getElementById('modalAppointmentReminders').checked = appointmentReminders !== 'false';
+    }
+    if (document.getElementById('modalPromotions')) {
+        document.getElementById('modalPromotions').checked = promotions === 'true';
+    }
+}
+
+function saveModalPrivacySettings() {
+    localStorage.setItem('analyticsCookies', document.getElementById('modalAnalyticsCookies').checked);
+    localStorage.setItem('marketingCookies', document.getElementById('modalMarketingCookies').checked);
+    localStorage.setItem('appointmentReminders', document.getElementById('modalAppointmentReminders').checked);
+    localStorage.setItem('promotions', document.getElementById('modalPromotions').checked);
+
+    alert('Tetapan privasi anda telah disimpan!');
+    closeLegalModal();
+}
+
+// Close modal on overlay click
+document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('legal-modal-overlay')) {
+        closeLegalModal();
+    }
+});
+
+// Close modal on escape key
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        closeLegalModal();
+    }
 });

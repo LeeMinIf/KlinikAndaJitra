@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Remove-Item -Path \"c:\\\\Klinikanda\\\\dasar-privasi.html\", \"c:\\\\Klinikanda\\\\terma-perkhidmatan.html\", \"c:\\\\Klinikanda\\\\tetapan-privasi.html\", \"c:\\\\Klinikanda\\\\legal.css\" -Force -ErrorAction SilentlyContinue)",
+      "Bash(Write-Host \"Files removed\")"
+    ]
+  }
+}

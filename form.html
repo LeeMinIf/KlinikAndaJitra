@@ -20,41 +20,50 @@
                     <span>24 JAM JITRA</span>
                 </span>
             </a>
-            <a href="index.html" class="btn-primary">Kembali</a>
+            <a href="index.html" class="btn-primary btn-back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Kembali
+            </a>
         </div>
     </header>
 
     <section class="form-section">
-        <div class="form-container">
-            <div class="form-header">
+        <!-- Left Card - Info & Steps -->
+        <div class="form-info-card">
+            <div class="form-info-header">
                 <div class="form-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                     </svg>
                 </div>
-                <h1>Tempah Temujanji</h1>
-                <p>Isi borang di bawah untuk menjadualkan temujanji anda</p>
+                <h1>Temujanji</h1>
+                <p>Isi borang untuk menjadualkan temujanji anda di Klinik Anda 24 Jam Jitra</p>
             </div>
 
-            <form class="appointment-form" id="appointmentForm">
-                <!-- Progress Steps -->
-                <div class="form-progress">
-                    <div class="progress-step active" data-step="1">
-                        <span class="step-number">1</span>
-                        <span class="step-label">Maklumat Peribadi</span>
-                    </div>
-                    <div class="progress-line"></div>
-                    <div class="progress-step" data-step="2">
-                        <span class="step-number">2</span>
-                        <span class="step-label">Perkhidmatan</span>
-                    </div>
-                    <div class="progress-line"></div>
-                    <div class="progress-step" data-step="3">
-                        <span class="step-number">3</span>
-                        <span class="step-label">Tarikh & Masa</span>
-                    </div>
+            <!-- Progress Steps -->
+            <div class="form-progress-left">
+                <div class="progress-step-left active" data-step="1">
+                    <div class="step-number-left">1</div>
+                    <div class="step-label-left">Maklumat</div>
                 </div>
+                <div class="progress-line-left"></div>
+                <div class="progress-step-left" data-step="2">
+                    <div class="step-number-left">2</div>
+                    <div class="step-label-left">Perkhidmatan</div>
+                </div>
+                <div class="progress-line-left"></div>
+                <div class="progress-step-left" data-step="3">
+                    <div class="step-number-left">3</div>
+                    <div class="step-label-left">Tarikh & Masa</div>
+                </div>
+            </div>
+        </div>
 
+        <!-- Right Card - Form Fields -->
+        <div class="form-container">
+            <form class="appointment-form" id="appointmentForm">
                 <!-- Step 1: Personal Information -->
                 <div class="form-step active" data-step="1">
                     <h2 class="step-title">Maklumat Peribadi</h2>
@@ -82,8 +91,8 @@
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="email">E-mel</label>
-                            <input type="email" id="email" name="email" placeholder="contoh@email.com">
+                            <label for="email">E-mel <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="contoh@email.com" required>
                             <span class="error-message"></span>
                         </div>
                     </div>
@@ -115,8 +124,8 @@
                     <div class="form-actions">
                         <button type="button" class="btn-next" onclick="nextStep(1)">
                             Seterusnya
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M9 18l6-6-6-6"/>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
                             </svg>
                         </button>
                     </div>
@@ -237,15 +246,15 @@
 
                     <div class="form-actions">
                         <button type="button" class="btn-prev" onclick="prevStep(2)">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M15 18l-6-6 6-6"/>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 12H5M12 19l-7-7 7-7"/>
                             </svg>
                             Kembali
                         </button>
                         <button type="button" class="btn-next" onclick="nextStep(2)">
                             Seterusnya
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M9 18l6-6-6-6"/>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
                             </svg>
                         </button>
                     </div>
@@ -261,48 +270,99 @@
                             <input type="date" id="appointmentDate" name="appointmentDate" required>
                             <span class="error-message"></span>
                         </div>
-                        <div class="form-group">
-                            <label for="appointmentTime">Masa Pilihan <span class="required">*</span></label>
-                            <select id="appointmentTime" name="appointmentTime" required>
-                                <option value="">Pilih Masa</option>
-                                <optgroup label="Pagi">
-                                    <option value="08:00">08:00 AM</option>
-                                    <option value="08:30">08:30 AM</option>
-                                    <option value="09:00">09:00 AM</option>
-                                    <option value="09:30">09:30 AM</option>
-                                    <option value="10:00">10:00 AM</option>
-                                    <option value="10:30">10:30 AM</option>
-                                    <option value="11:00">11:00 AM</option>
-                                    <option value="11:30">11:30 AM</option>
-                                </optgroup>
-                                <optgroup label="Tengah Hari">
-                                    <option value="12:00">12:00 PM</option>
-                                    <option value="12:30">12:30 PM</option>
-                                    <option value="13:00">01:00 PM</option>
-                                    <option value="13:30">01:30 PM</option>
-                                    <option value="14:00">02:00 PM</option>
-                                    <option value="14:30">02:30 PM</option>
-                                </optgroup>
-                                <optgroup label="Petang">
-                                    <option value="15:00">03:00 PM</option>
-                                    <option value="15:30">03:30 PM</option>
-                                    <option value="16:00">04:00 PM</option>
-                                    <option value="16:30">04:30 PM</option>
-                                    <option value="17:00">05:00 PM</option>
-                                    <option value="17:30">05:30 PM</option>
-                                </optgroup>
-                                <optgroup label="Malam">
-                                    <option value="18:00">06:00 PM</option>
-                                    <option value="18:30">06:30 PM</option>
-                                    <option value="19:00">07:00 PM</option>
-                                    <option value="19:30">07:30 PM</option>
-                                    <option value="20:00">08:00 PM</option>
-                                    <option value="20:30">08:30 PM</option>
-                                    <option value="21:00">09:00 PM</option>
-                                    <option value="21:30">09:30 PM</option>
-                                    <option value="22:00">10:00 PM</option>
-                                </optgroup>
-                            </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group time-slots-group">
+                            <label>Pilihan Masa <span class="required">*</span></label>
+                            <input type="hidden" id="appointmentTime" name="appointmentTime" required>
+
+                            <!-- Period Tabs -->
+                            <div class="time-period-tabs">
+                                <button type="button" class="period-tab active" data-period="pagi">Pagi</button>
+                                <button type="button" class="period-tab" data-period="tengahhari">Tengah Hari</button>
+                                <button type="button" class="period-tab" data-period="petang">Petang</button>
+                                <button type="button" class="period-tab" data-period="malam">Malam</button>
+                                <button type="button" class="period-tab" data-period="tengahmalam">Tengah Malam</button>
+                            </div>
+
+                            <!-- Time Slots Content -->
+                            <div class="time-slots-container">
+                                <div class="time-period active" data-period="pagi">
+                                    <div class="time-slots">
+                                        <button type="button" class="time-slot" data-time="01:00">1:00 AM</button>
+                                        <button type="button" class="time-slot" data-time="01:30">1:30 AM</button>
+                                        <button type="button" class="time-slot" data-time="02:00">2:00 AM</button>
+                                        <button type="button" class="time-slot" data-time="02:30">2:30 AM</button>
+                                        <button type="button" class="time-slot" data-time="03:00">3:00 AM</button>
+                                        <button type="button" class="time-slot" data-time="03:30">3:30 AM</button>
+                                        <button type="button" class="time-slot" data-time="04:00">4:00 AM</button>
+                                        <button type="button" class="time-slot" data-time="04:30">4:30 AM</button>
+                                        <button type="button" class="time-slot" data-time="05:00">5:00 AM</button>
+                                        <button type="button" class="time-slot" data-time="05:30">5:30 AM</button>
+                                        <button type="button" class="time-slot" data-time="06:00">6:00 AM</button>
+                                        <button type="button" class="time-slot" data-time="06:30">6:30 AM</button>
+                                        <button type="button" class="time-slot" data-time="07:00">7:00 AM</button>
+                                        <button type="button" class="time-slot" data-time="07:30">7:30 AM</button>
+                                        <button type="button" class="time-slot" data-time="08:00">8:00 AM</button>
+                                        <button type="button" class="time-slot" data-time="08:30">8:30 AM</button>
+                                        <button type="button" class="time-slot" data-time="09:00">9:00 AM</button>
+                                        <button type="button" class="time-slot" data-time="09:30">9:30 AM</button>
+                                        <button type="button" class="time-slot" data-time="10:00">10:00 AM</button>
+                                        <button type="button" class="time-slot" data-time="10:30">10:30 AM</button>
+                                        <button type="button" class="time-slot" data-time="11:00">11:00 AM</button>
+                                        <button type="button" class="time-slot" data-time="11:30">11:30 AM</button>
+                                    </div>
+                                </div>
+
+                                <div class="time-period" data-period="tengahhari">
+                                    <div class="time-slots">
+                                        <button type="button" class="time-slot" data-time="12:00">12:00 PM</button>
+                                        <button type="button" class="time-slot" data-time="12:30">12:30 PM</button>
+                                        <button type="button" class="time-slot" data-time="13:00">1:00 PM</button>
+                                        <button type="button" class="time-slot" data-time="13:30">1:30 PM</button>
+                                    </div>
+                                </div>
+
+                                <div class="time-period" data-period="petang">
+                                    <div class="time-slots">
+                                        <button type="button" class="time-slot" data-time="14:00">2:00 PM</button>
+                                        <button type="button" class="time-slot" data-time="14:30">2:30 PM</button>
+                                        <button type="button" class="time-slot" data-time="15:00">3:00 PM</button>
+                                        <button type="button" class="time-slot" data-time="15:30">3:30 PM</button>
+                                        <button type="button" class="time-slot" data-time="16:00">4:00 PM</button>
+                                        <button type="button" class="time-slot" data-time="16:30">4:30 PM</button>
+                                        <button type="button" class="time-slot" data-time="17:00">5:00 PM</button>
+                                        <button type="button" class="time-slot" data-time="17:30">5:30 PM</button>
+                                        <button type="button" class="time-slot" data-time="18:00">6:00 PM</button>
+                                        <button type="button" class="time-slot" data-time="18:30">6:30 PM</button>
+                                    </div>
+                                </div>
+
+                                <div class="time-period" data-period="malam">
+                                    <div class="time-slots">
+                                        <button type="button" class="time-slot" data-time="19:00">7:00 PM</button>
+                                        <button type="button" class="time-slot" data-time="19:30">7:30 PM</button>
+                                        <button type="button" class="time-slot" data-time="20:00">8:00 PM</button>
+                                        <button type="button" class="time-slot" data-time="20:30">8:30 PM</button>
+                                        <button type="button" class="time-slot" data-time="21:00">9:00 PM</button>
+                                        <button type="button" class="time-slot" data-time="21:30">9:30 PM</button>
+                                        <button type="button" class="time-slot" data-time="22:00">10:00 PM</button>
+                                        <button type="button" class="time-slot" data-time="22:30">10:30 PM</button>
+                                        <button type="button" class="time-slot" data-time="23:00">11:00 PM</button>
+                                        <button type="button" class="time-slot" data-time="23:30">11:30 PM</button>
+                                        <button type="button" class="time-slot" data-time="00:00">12:00 AM</button>
+                                        <button type="button" class="time-slot" data-time="00:30">12:30 AM</button>
+                                    </div>
+                                </div>
+
+                                <div class="time-period" data-period="tengahmalam">
+                                    <div class="time-slots">
+                                        <button type="button" class="time-slot" data-time="00:00">12:00 AM</button>
+                                        <button type="button" class="time-slot" data-time="00:30">12:30 AM</button>
+                                    </div>
+                                </div>
+                            </div>
                             <span class="error-message"></span>
                         </div>
                     </div>
@@ -345,7 +405,7 @@
                         <div class="form-group checkbox-group">
                             <label class="checkbox-option">
                                 <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
-                                <span class="checkbox-label">Saya bersetuju dengan <a href="#" target="_blank">Terma & Syarat</a> dan <a href="#" target="_blank">Dasar Privasi</a></span>
+                                <span class="checkbox-label">Saya bersetuju dengan <strong>Terma & Syarat</strong> dan <strong>Dasar Privasi</strong></span>
                             </label>
                             <span class="error-message"></span>
                         </div>
@@ -353,8 +413,8 @@
 
                     <div class="form-actions">
                         <button type="button" class="btn-prev" onclick="prevStep(3)">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M15 18l-6-6 6-6"/>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 12H5M12 19l-7-7 7-7"/>
                             </svg>
                             Kembali
                         </button>
@@ -367,55 +427,6 @@
                     </div>
                 </div>
             </form>
-        </div>
-
-        <!-- Clinic Info Sidebar -->
-        <div class="form-sidebar">
-            <div class="sidebar-card">
-                <h3>Maklumat Klinik</h3>
-                <div class="sidebar-info">
-                    <div class="sidebar-item">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                        <div>
-                            <strong>Waktu Operasi</strong>
-                            <p>24 Jam, 7 Hari Seminggu</p>
-                        </div>
-                    </div>
-                    <div class="sidebar-item">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                            <circle cx="12" cy="10" r="3"/>
-                        </svg>
-                        <div>
-                            <strong>Alamat</strong>
-                            <p>No 75 & 75 Atas, Jalan Tanah Merah, Taman Sri Halban, 06000 Jitra, Kedah</p>
-                        </div>
-                    </div>
-                    <div class="sidebar-item">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                        </svg>
-                        <div>
-                            <strong>Telefon</strong>
-                            <p>04-714 0771</p>
-                            <p>017-680 0771 (WhatsApp)</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="sidebar-card highlight">
-                <h3>Perlukan Bantuan Segera?</h3>
-                <p>Hubungi kami melalui WhatsApp untuk lebih mudah bertanya</p>
-                <a href="https://wa.me/60176800771?text=Hi%2C%20saya%20ingin%20membuat%20temujanji" class="whatsapp-btn" target="_blank">
-                    <svg viewBox="0 0 32 32" fill="currentColor">
-                        <path d="M16.004 0h-.008C7.174 0 0 7.176 0 16c0 3.5 1.128 6.744 3.046 9.378L1.054 31.29l6.118-1.962C9.726 30.988 12.75 32 16.004 32 24.826 32 32 24.822 32 16S24.826 0 16.004 0zm9.308 22.584c-.39 1.098-1.932 2.01-3.156 2.276-.838.178-1.932.32-5.618-1.208-4.714-1.954-7.746-6.744-7.982-7.058-.226-.314-1.898-2.526-1.898-4.818s1.202-3.422 1.628-3.89c.39-.428.914-.536 1.222-.536.148 0 .282.008.402.014.428.018.642.044.924.716.354.84 1.216 2.964 1.32 3.18.106.216.212.502.066.804-.136.31-.254.448-.47.698-.216.252-.422.444-.638.716-.198.236-.422.49-.176.948.246.45 1.092 1.8 2.346 2.916 1.614 1.436 2.974 1.882 3.394 2.088.314.156.688.126.944-.148.324-.35.724-.93 1.13-1.502.288-.408.652-.458.998-.31.352.14 2.228 1.05 2.61 1.242.382.19.636.286.73.446.092.16.092.916-.298 2.014z"/>
-                    </svg>
-                    Chat WhatsApp
-                </a>
-            </div>
         </div>
     </section>
 
@@ -443,9 +454,9 @@
         <div class="container footer-content">
             <p>&copy; 2026 DIKUASAKAN OLEH RUBIX TECHNOLOGY M SDN BHD</p>
             <div class="footer-links">
-                <a href="#">DASAR PRIVASI</a>
-                <a href="#">TERMA PERKHIDMATAN</a>
-                <a href="#">TETAPAN PRIVASI</a>
+                <a href="#" onclick="openLegalModal('privacy'); return false;">DASAR PRIVASI</a>
+                <a href="#" onclick="openLegalModal('terms'); return false;">TERMA & SYARAT</a>
+                <a href="#" onclick="openLegalModal('settings'); return false;">TETAPAN PRIVASI</a>
             </div>
         </div>
     </footer>
@@ -458,6 +469,20 @@
         <span class="whatsapp-tooltip">Chat dengan kami!</span>
     </a>
 
+    <!-- Legal Modal -->
+    <div class="legal-modal-overlay" id="legalModal">
+        <div class="legal-modal">
+            <button class="legal-modal-close" onclick="closeLegalModal()">&times;</button>
+            <div class="legal-modal-header">
+                <h2 id="legalModalTitle">Dasar Privasi</h2>
+            </div>
+            <div class="legal-modal-body" id="legalModalBody">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
     <script src="form.js"></script>
+    <script src="legal-modal.js"></script>
 </body>
 </html>

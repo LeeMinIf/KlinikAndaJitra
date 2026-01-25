@@ -514,14 +514,17 @@ header {
     color: #ddd;
     opacity: 0;
     transform: scale(0);
+}
+
+.trust-badge.animate .star {
     animation: starAppear 0.5s ease forwards, starFill 0.6s ease forwards;
 }
 
-.trust-badge .star:nth-child(1) { animation-delay: 0s, 0.8s; }
-.trust-badge .star:nth-child(2) { animation-delay: 0.3s, 1.1s; }
-.trust-badge .star:nth-child(3) { animation-delay: 0.6s, 1.4s; }
-.trust-badge .star:nth-child(4) { animation-delay: 0.9s, 1.7s; }
-.trust-badge .star:nth-child(5) { animation-delay: 1.2s, 2.0s; }
+.trust-badge.animate .star:nth-child(1) { animation-delay: 0s, 0.8s; }
+.trust-badge.animate .star:nth-child(2) { animation-delay: 0.3s, 1.1s; }
+.trust-badge.animate .star:nth-child(3) { animation-delay: 0.6s, 1.4s; }
+.trust-badge.animate .star:nth-child(4) { animation-delay: 0.9s, 1.7s; }
+.trust-badge.animate .star:nth-child(5) { animation-delay: 1.2s, 2.0s; }
 
 @keyframes starAppear {
     to {
@@ -537,17 +540,27 @@ header {
 }
 
 .trust-badge .badge-text {
-    overflow: hidden;
-    white-space: nowrap;
-    width: 0;
-    animation: typing 1s steps(18) forwards;
-    animation-delay: 2.2s;
+    font-weight: 700;
+    color: #1a237e;
+    font-size: 1.1rem;
 }
 
-@keyframes typing {
-    to {
-        width: 130px;
-    }
+.badge-divider {
+    width: 1px;
+    height: 20px;
+    background: #ddd;
+    margin: 0 5px;
+}
+
+.review-count {
+    color: #666;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.trust-google-icon {
+    height: 18px;
+    width: auto;
 }
 
 /* --- 4. CONTENT GRID --- */
@@ -564,9 +577,9 @@ header {
     margin-bottom: 0;
 }
 
-.hero-info .hero-section-title h2 {
+.hero-section-title h2 {
     font-size: 2.8rem;
-    color: #1a237e !important;
+    color: #1a237e;
 }
 
 .hero-section-title p {
@@ -586,20 +599,37 @@ header {
     padding: 0 5%;
 }
 .section-title h2 { font-size: 2.8rem; color: var(--secondary-navy); }
+.section-title.hero-section-title h2 { color: #1a237e; }
+
+/* Tab Content for Features */
+.tab-content {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
 
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; }
 
 .card {
     padding: 2.5rem;
-    border: 1px solid #f0f0f0;
+    border: 2px solid #1a237e;
     border-radius: 16px;
     transition: 0.3s;
     background: white;
 }
-.card:hover { border-color: var(--primary-teal); box-shadow: 0 10px 30px rgba(0,0,0,0.05); transform: translateY(-5px); }
+.card:hover { border-color: #c62828; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transform: translateY(-5px); }
 
 .card.center { text-align: center; }
 .card .service-desc { font-size: 0.9rem; color: #666; }
+.card p { font-size: 0.95rem; line-height: 1.6; }
 
 .icon { font-size: 2.5rem; margin-bottom: 1.5rem; display: block; }
 
@@ -653,6 +683,9 @@ header {
     text-transform: uppercase;
     letter-spacing: 1px;
     margin-bottom: 1.5rem;
+}
+
+.services-badge.animate {
     animation: badgePulse 2s ease-in-out infinite;
 }
 
@@ -800,6 +833,284 @@ header {
     height: 6px;
     background: #c62828;
     border-radius: 50%;
+}
+
+/* --- TESTIMONIAL SECTION --- */
+.testimonial-section {
+    padding: 6rem 5%;
+    background: white;
+    overflow: hidden;
+}
+
+.testimonial-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.testimonial-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #1a237e 0%, #303f9f 100%);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+}
+
+.testimonial-badge.animate {
+    animation: badgePulse 2s ease-in-out infinite;
+}
+
+.testimonial-header h2 {
+    font-size: 3rem;
+    color: #1a237e;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.testimonial-header > p {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+.google-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.google-logo {
+    height: 24px;
+    width: auto;
+}
+
+.rating-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+}
+
+.rating-stars {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.rating-stars .star {
+    color: #FFC107;
+    font-size: 1.1rem;
+}
+
+.rating-number {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a237e;
+    margin-left: 0.3rem;
+}
+
+.rating-count {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.testimonial-slider {
+    position: relative;
+    overflow: hidden;
+    margin: 0 -5%;
+    padding: 1rem 5%;
+}
+
+.testimonial-track {
+    display: flex;
+    gap: 1.5rem;
+    transition: transform 0.5s ease;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.testimonial-track:active {
+    cursor: grabbing;
+}
+
+.testimonial-card {
+    min-width: calc(33.333% - 1rem);
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    border: 2px solid #1a237e;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    border-color: #c62828;
+    box-shadow: 0 8px 30px rgba(198, 40, 40, 0.15);
+}
+
+.testimonial-header-card {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.reviewer-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #1a73e8;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+/* Google-style avatar colors */
+.reviewer-avatar.red { background: #ea4335; }
+.reviewer-avatar.blue { background: #4285f4; }
+.reviewer-avatar.green { background: #34a853; }
+.reviewer-avatar.yellow { background: #fbbc05; color: #333; }
+.reviewer-avatar.purple { background: #a142f4; }
+.reviewer-avatar.cyan { background: #24c1e0; }
+.reviewer-avatar.orange { background: #fa7b17; }
+.reviewer-avatar.pink { background: #f538a0; }
+.reviewer-avatar.teal { background: #12b5cb; }
+.reviewer-avatar.indigo { background: #5e35b1; }
+
+.reviewer-info {
+    flex: 1;
+}
+
+.reviewer-info h4 {
+    font-size: 0.95rem;
+    color: #1a237e;
+    margin-bottom: 0.2rem;
+    font-weight: 600;
+}
+
+.review-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.review-stars {
+    color: #FFC107;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.review-date {
+    font-size: 0.75rem;
+    color: #666;
+}
+
+.review-google-icon {
+    height: 16px;
+    width: auto;
+}
+
+.testimonial-text {
+    font-size: 0.95rem;
+    color: #333;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+.testimonial-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.testimonial-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid #e0e0e0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.testimonial-btn:hover {
+    background: #1a237e;
+    border-color: #1a237e;
+}
+
+.testimonial-btn:hover svg {
+    color: white;
+}
+
+.testimonial-btn svg {
+    width: 20px;
+    height: 20px;
+    color: #1a237e;
+    transition: color 0.3s ease;
+}
+
+.testimonial-dots {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.testimonial-dots .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ddd;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.testimonial-dots .dot.active {
+    background: #1a237e;
+    transform: scale(1.2);
+}
+
+.view-all-reviews {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    color: #1a237e;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.8rem 1.5rem;
+    border: 2px solid #1a237e;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.view-all-reviews:hover {
+    background: #1a237e;
+    color: white;
+}
+
+.view-all-reviews svg {
+    width: 18px;
+    height: 18px;
 }
 
 /* --- GALLERY SECTION --- */
@@ -1140,13 +1451,12 @@ header {
     position: absolute;
     top: 0;
     left: 0;
-    height: 100%;
-    width: 100%;
+    right: 0;
+    bottom: 0;
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 0.5rem;
-    padding: 0.7rem 1.4rem;
+    padding: inherit;
     color: white;
     z-index: 3;
     clip-path: inset(0 100% 0 0);
@@ -1634,6 +1944,7 @@ footer p {
     .hero-info h1 { font-size: 2.5rem; }
     .hero-info p { font-size: 1.1rem; }
     .section-title h2 { font-size: 2.5rem; }
+    .hero-section-title h2 { font-size: 2.5rem; }
     .grid { grid-template-columns: repeat(2, 1fr); }
 
     .services-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1682,6 +1993,7 @@ footer p {
     .hero-info { padding: 2.5rem 5%; }
     .hero-info h1 { font-size: 2.2rem; }
     .hero-info p { font-size: 1rem; }
+    .hero-section-title h2 { font-size: 2.2rem; }
 
     .section { padding: 5rem 5%; }
     .section-title { margin-bottom: 3rem; }
@@ -1704,8 +2016,22 @@ footer p {
 
     .gallery-section { padding: 5rem 5%; }
     .gallery-header h2 { font-size: 2.2rem; }
-    .gallery-grid { grid-template-columns: 1.5fr 1.5fr 1.5fr; grid-template-rows: repeat(3, 170px); }
-    .gallery-item.large { grid-column: 2; grid-row: 1 / 4; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; grid-auto-rows: 180px; }
+    .gallery-item.large,
+    .gallery-item:nth-child(1),
+    .gallery-item:nth-child(2),
+    .gallery-item:nth-child(3),
+    .gallery-item:nth-child(4),
+    .gallery-item:nth-child(5),
+    .gallery-item:nth-child(6),
+    .gallery-item:nth-child(7) { grid-column: auto; grid-row: auto; }
+
+    /* Testimonial Section - Tablet */
+    .testimonial-section { padding: 4rem 5%; }
+    .testimonial-header h2 { font-size: 2.2rem; }
+    .testimonial-card { min-width: calc(50% - 0.75rem); }
+    .testimonial-btn { display: none; }
+    .testimonial-dots { display: none; }
 
     /* FAQ Section - Tablet */
     .faq-section { padding: 4rem 5%; }
@@ -1764,9 +2090,17 @@ footer p {
     .hero-info { padding: 2rem 5%; }
     .hero-info h1 { font-size: 1.8rem; }
     .hero-info p { font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .hero-section-title h2 { font-size: 1.8rem; }
     .trust-badge { font-size: 0.8rem; padding: 6px 12px; }
     .hero-cta .btn-primary { padding: 0.9rem 1.8rem; font-size: 0.95rem; }
     .hero-cta .phone-info { color: var(--text-grey); }
+
+    /* Features Pill - Mobile Large */
+    .features-pill { margin-top: 2rem; padding: 0.35rem; gap: 0.15rem; }
+    .feature-item { padding: 0.5rem 0.8rem; font-size: 0.7rem; overflow: hidden; white-space: nowrap; }
+    .feature-item .feature-content { gap: 0.3rem; }
+    .feature-item .feature-content-white { gap: 0.3rem; }
+    .feature-icon { font-size: 0.85rem; }
 
     .section { padding: 4rem 5%; }
     .section-title { margin-bottom: 2.5rem; }
@@ -1774,6 +2108,7 @@ footer p {
     .section-title p { font-size: 0.95rem; }
     .grid { grid-template-columns: 1fr; gap: 1.5rem; }
     .card { padding: 1.8rem; }
+    .card p { font-size: 0.9rem; line-height: 1.5; }
     .icon { font-size: 2rem; margin-bottom: 1rem; }
 
     .cta-section h2 { font-size: 1.8rem; }
@@ -1799,16 +2134,34 @@ footer p {
     .gallery-badge { font-size: 0.75rem; padding: 0.4rem 1rem; }
     .gallery-grid {
         grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: auto;
-        grid-auto-rows: 140px;
+        grid-template-rows: none;
+        grid-auto-rows: 160px;
     }
-    .gallery-item.large { grid-column: span 2; grid-row: span 1; }
+    .gallery-item.large,
     .gallery-item:nth-child(1),
+    .gallery-item:nth-child(2),
     .gallery-item:nth-child(3),
     .gallery-item:nth-child(4),
     .gallery-item:nth-child(5),
     .gallery-item:nth-child(6),
     .gallery-item:nth-child(7) { grid-column: auto; grid-row: auto; }
+
+    /* Testimonial Section - Mobile Large */
+    .testimonial-section { padding: 3rem 5%; }
+    .testimonial-header h2 { font-size: 1.8rem; }
+    .testimonial-header > p { font-size: 0.95rem; }
+    .google-rating { padding: 0.6rem 1rem; gap: 0.75rem; }
+    .google-logo { height: 20px; }
+    .rating-stars .star { font-size: 0.95rem; }
+    .rating-number { font-size: 1rem; }
+    .rating-count { font-size: 0.75rem; }
+    .testimonial-card { min-width: calc(100% - 0rem); padding: 1.2rem; }
+    .reviewer-avatar { width: 40px; height: 40px; font-size: 1rem; }
+    .reviewer-info h4 { font-size: 0.9rem; }
+    .testimonial-text { font-size: 0.9rem; }
+    .testimonial-btn { display: none; }
+    .testimonial-dots { display: none; }
+    .view-all-reviews { font-size: 0.9rem; padding: 0.7rem 1.2rem; }
 
     /* FAQ Section - Mobile Large */
     .faq-section { padding: 3rem 5%; }
@@ -1883,6 +2236,7 @@ footer p {
         margin-bottom: 0.8rem;
         line-height: 1.2;
     }
+    .hero-section-title h2 { font-size: 1.5rem; }
     .hero-info p {
         font-size: 0.85rem;
         margin-bottom: 1.2rem;
@@ -1895,13 +2249,20 @@ footer p {
         margin-bottom: 1rem;
     }
     .trust-badge .stars { gap: 1px; }
-    .trust-badge .badge-text {
-        animation: typingMobile 1s steps(18) forwards;
-        animation-delay: 2.2s;
-    }
+    .trust-badge .badge-text { font-size: 0.9rem; }
+    .trust-google-icon { height: 14px; }
+    .badge-divider { height: 14px; }
+    .review-count { font-size: 0.7rem; }
     .hero-cta { gap: 10px; }
     .hero-cta .btn-primary { padding: 0.7rem 1.2rem; font-size: 0.85rem; }
     .hero-cta .phone-info { font-size: 0.75rem; color: var(--text-grey); }
+
+    /* Features Pill - Mobile Small */
+    .features-pill { margin-top: 1.5rem; padding: 0.25rem; gap: 0.1rem; border-radius: 40px; }
+    .feature-item { padding: 0.4rem 0.6rem; font-size: 0.6rem; border-radius: 35px; overflow: hidden; white-space: nowrap; }
+    .feature-item .feature-content { gap: 0.25rem; }
+    .feature-item .feature-content-white { gap: 0.25rem; }
+    .feature-icon { font-size: 0.7rem; }
 
     .section { padding: 3rem 5%; }
     .section-title { margin-bottom: 2rem; }
@@ -1910,7 +2271,7 @@ footer p {
     .grid { grid-template-columns: 1fr; gap: 1rem; }
     .card { padding: 1.2rem; border-radius: 12px; }
     .card h3 { font-size: 1rem; }
-    .card p { font-size: 0.85rem; }
+    .card p { font-size: 0.8rem; line-height: 1.4; }
     .icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
 
     .cta-section h2 { font-size: 1.5rem; }
@@ -1937,20 +2298,47 @@ footer p {
     .gallery-badge { font-size: 0.7rem; padding: 0.3rem 0.8rem; margin-bottom: 1rem; }
     .gallery-grid {
         grid-template-columns: 1fr;
-        grid-template-rows: auto;
-        grid-auto-rows: 180px;
+        grid-template-rows: none;
+        grid-auto-rows: 200px;
         gap: 0.8rem;
     }
-    .gallery-item.large { grid-column: span 1; grid-row: span 1; }
+    .gallery-item.large,
     .gallery-item:nth-child(1),
+    .gallery-item:nth-child(2),
     .gallery-item:nth-child(3),
     .gallery-item:nth-child(4),
     .gallery-item:nth-child(5),
     .gallery-item:nth-child(6),
-    .gallery-item:nth-child(7) { grid-column: auto; grid-row: auto; }
+    .gallery-item:nth-child(7) { grid-column: 1; grid-row: auto; }
     .gallery-item { border-radius: 12px; }
     .gallery-overlay { padding: 1rem; opacity: 1; }
     .gallery-overlay span { font-size: 0.9rem; }
+
+    /* Testimonial Section - Mobile Small */
+    .testimonial-section { padding: 2.5rem 5%; }
+    .testimonial-header { margin-bottom: 2rem; }
+    .testimonial-header h2 { font-size: 1.5rem; }
+    .testimonial-header > p { font-size: 0.85rem; margin-bottom: 1rem; }
+    .testimonial-badge { font-size: 0.7rem; padding: 0.3rem 0.8rem; margin-bottom: 1rem; }
+    .google-rating { padding: 0.5rem 0.8rem; gap: 0.5rem; flex-direction: column; }
+    .google-logo { height: 18px; }
+    .rating-info { align-items: center; }
+    .rating-stars .star { font-size: 0.9rem; }
+    .rating-number { font-size: 0.95rem; }
+    .rating-count { font-size: 0.7rem; }
+    .testimonial-card { min-width: 100%; padding: 1rem; border-radius: 16px; }
+    .testimonial-header-card { gap: 0.6rem; }
+    .reviewer-avatar { width: 36px; height: 36px; font-size: 0.9rem; }
+    .reviewer-info h4 { font-size: 0.85rem; }
+    .review-stars { font-size: 0.75rem; }
+    .review-date { font-size: 0.7rem; }
+    .review-google-icon { height: 14px; }
+    .testimonial-text { font-size: 0.85rem; line-height: 1.5; }
+    .testimonial-nav { margin-top: 1.5rem; gap: 0.75rem; }
+    .testimonial-btn { display: none; }
+    .testimonial-dots { display: none; }
+    .view-all-reviews { font-size: 0.8rem; padding: 0.6rem 1rem; margin-top: 1.5rem; }
+    .view-all-reviews svg { width: 14px; height: 14px; }
 
     /* FAQ Section - Mobile Small */
     .faq-section { padding: 2.5rem 5%; }
@@ -2142,5 +2530,362 @@ footer p {
     .lightbox-caption {
         font-size: 0.85rem;
         padding: 0 1rem;
+    }
+}
+
+/* ===== LEGAL MODAL ===== */
+.legal-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    padding: 2rem;
+}
+
+.legal-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.legal-modal {
+    background: white;
+    border-radius: 16px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.legal-modal-overlay.active .legal-modal {
+    transform: scale(1);
+}
+
+.legal-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    background: #f5f5f5;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.legal-modal-close:hover {
+    background: #c62828;
+    color: white;
+}
+
+.legal-modal-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #eee;
+}
+
+.legal-modal-header h2 {
+    font-size: 1.5rem;
+    color: #1a237e;
+    font-weight: 700;
+    margin: 0;
+    padding-right: 2rem;
+}
+
+.legal-modal-body {
+    padding: 1.5rem 2rem;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.legal-modal-body h3 {
+    font-size: 1.1rem;
+    color: #1a237e;
+    margin: 1.5rem 0 0.75rem;
+    font-weight: 600;
+}
+
+.legal-modal-body h3:first-of-type {
+    margin-top: 0.5rem;
+}
+
+.legal-modal-body p {
+    font-size: 0.95rem;
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+.legal-modal-body .legal-date {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+.legal-modal-body ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem 0;
+}
+
+.legal-modal-body ul li {
+    position: relative;
+    padding-left: 1.25rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    color: #444;
+    line-height: 1.6;
+}
+
+.legal-modal-body ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 5px;
+    height: 5px;
+    background: #c62828;
+    border-radius: 50%;
+}
+
+.legal-modal-body ul li strong {
+    color: #1a237e;
+}
+
+/* Privacy Toggle Styles in Modal */
+.privacy-toggle-group {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.privacy-toggle-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+}
+
+.privacy-toggle-item:last-child {
+    margin-bottom: 0;
+}
+
+.privacy-toggle-info {
+    flex: 1;
+    margin-right: 1rem;
+}
+
+.privacy-toggle-info strong {
+    display: block;
+    font-size: 0.95rem;
+    color: #1a237e;
+    margin-bottom: 0.25rem;
+}
+
+.privacy-toggle-info span {
+    font-size: 0.85rem;
+    color: #666;
+    line-height: 1.4;
+}
+
+/* Toggle Switch in Modal */
+.legal-modal-body .toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.legal-modal-body .toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.legal-modal-body .toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.3s;
+    border-radius: 26px;
+}
+
+.legal-modal-body .toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.legal-modal-body .toggle-switch input:checked + .toggle-slider {
+    background-color: #1a237e;
+}
+
+.legal-modal-body .toggle-switch input:checked + .toggle-slider:before {
+    transform: translateX(24px);
+}
+
+.legal-modal-body .toggle-switch.disabled .toggle-slider {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.privacy-save-section {
+    text-align: center;
+    margin: 1.5rem 0;
+}
+
+.legal-modal-body .btn-save-privacy {
+    display: inline-block;
+    background: linear-gradient(135deg, #1a237e 0%, #303f9f 100%);
+    color: white;
+    padding: 0.9rem 2.5rem;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(26, 35, 126, 0.3);
+}
+
+.legal-modal-body .btn-save-privacy:hover {
+    background: linear-gradient(135deg, #c62828 0%, #ef5350 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(198, 40, 40, 0.4);
+}
+
+/* Legal Modal Responsive */
+@media (max-width: 768px) {
+    .legal-modal-overlay {
+        padding: 1rem;
+    }
+
+    .legal-modal {
+        max-height: 90vh;
+        border-radius: 12px;
+    }
+
+    .legal-modal-header {
+        padding: 1.25rem 1.5rem;
+    }
+
+    .legal-modal-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .legal-modal-close {
+        width: 36px;
+        height: 36px;
+        font-size: 1.3rem;
+        top: 12px;
+        right: 12px;
+    }
+
+    .legal-modal-body {
+        padding: 1.25rem 1.5rem;
+    }
+
+    .legal-modal-body h3 {
+        font-size: 1rem;
+    }
+
+    .legal-modal-body p,
+    .legal-modal-body ul li {
+        font-size: 0.9rem;
+    }
+
+    .privacy-toggle-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .privacy-toggle-info {
+        margin-right: 0;
+    }
+
+    .legal-modal-body .toggle-switch {
+        align-self: flex-end;
+    }
+}
+
+@media (max-width: 480px) {
+    .legal-modal-overlay {
+        padding: 0.5rem;
+    }
+
+    .legal-modal {
+        max-height: 95vh;
+    }
+
+    .legal-modal-header {
+        padding: 1rem 1.25rem;
+    }
+
+    .legal-modal-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .legal-modal-body {
+        padding: 1rem 1.25rem;
+    }
+
+    .legal-modal-body h3 {
+        font-size: 0.95rem;
+    }
+
+    .legal-modal-body p,
+    .legal-modal-body ul li {
+        font-size: 0.85rem;
+    }
+
+    .privacy-toggle-info strong {
+        font-size: 0.9rem;
+    }
+
+    .privacy-toggle-info span {
+        font-size: 0.8rem;
+    }
+
+    .legal-modal-body .btn-save-privacy {
+        width: 100%;
+        padding: 0.8rem 1.5rem;
     }
 }
