@@ -949,7 +949,8 @@ header {
     -webkit-user-select: none;
     -moz-user-select: none;
     -ms-user-select: none;
-    touch-action: pan-y pinch-zoom;
+    touch-action: pan-x;
+    -webkit-overflow-scrolling: touch;
 }
 
 .testimonial-track:active {

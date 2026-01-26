@@ -807,11 +807,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // Touch events (mobile)
         testimonialTrack.addEventListener('touchstart', function(e) {
-            startTestimonialDrag(e.changedTouches[0].screenX);
+            startTestimonialDrag(e.touches[0].clientX);
         }, { passive: true });
 
         testimonialTrack.addEventListener('touchmove', function(e) {
-            duringTestimonialDrag(e.changedTouches[0].screenX);
+            if (isTestimonialDragging) {
+                duringTestimonialDrag(e.touches[0].clientX);
+            }
         }, { passive: true });
 
         testimonialTrack.addEventListener('touchend', function() {
