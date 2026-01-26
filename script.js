@@ -537,10 +537,15 @@ document.addEventListener('DOMContentLoaded', function() {
         showTabContent(currentFeature);
     }
 
+    // Check if desktop
+    function isDesktop() {
+        return window.innerWidth > 1024;
+    }
+
     // Start autoplay
     let featureAutoplayStarted = false;
     function startFeatureAutoplay() {
-        if (featureItems.length > 0 && !featureAutoplayStarted) {
+        if (featureItems.length > 0 && !featureAutoplayStarted && isDesktop()) {
             featureAutoplayStarted = true;
             // Reset animation untuk first item
             resetAnimation(featureItems[currentFeature]);
@@ -551,10 +556,12 @@ document.addEventListener('DOMContentLoaded', function() {
     // Don't start autoplay immediately - wait for scroll
 
     // Click on feature item to select it
+    let featurePauseTimeout;
     featureItems.forEach(function(item, index) {
         item.addEventListener('click', function() {
-            // Clear interval dan restart
+            // Clear interval dan pause timeout
             clearInterval(featureAutoplay);
+            clearTimeout(featurePauseTimeout);
 
             featureItems[currentFeature].classList.remove('active');
             currentFeature = index;
@@ -565,9 +572,22 @@ document.addEventListener('DOMContentLoaded', function() {
             // Show corresponding tab content
             showTabContent(currentFeature);
 
-            // Restart autoplay
-            featureAutoplay = setInterval(nextFeature, featureInterval);
+            // Pause 10 saat kemudian restart autoplay (desktop sahaja)
+            if (isDesktop()) {
+                featurePauseTimeout = setTimeout(function() {
+                    featureAutoplay = setInterval(nextFeature, featureInterval);
+                }, 10000);
+            }
         });
+    });
+
+    // Handle resize - stop autoplay jika bukan desktop
+    window.addEventListener('resize', function() {
+        if (!isDesktop()) {
+            clearInterval(featureAutoplay);
+            clearTimeout(featurePauseTimeout);
+            featureAutoplayStarted = false;
+        }
     });
 
     // ===== TESTIMONIAL SLIDER (Infinite Loop) =====
