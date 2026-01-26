@@ -16,6 +16,18 @@ document.addEventListener('DOMContentLoaded', function() {
         appointmentDateInput.setAttribute('min', todayStr);
     }
 
+    // Date input placeholder handling for mobile
+    const dateInputs = document.querySelectorAll('input[type="date"]');
+    dateInputs.forEach(function(input) {
+        input.addEventListener('change', function() {
+            if (this.value) {
+                this.classList.add('has-value');
+            } else {
+                this.classList.remove('has-value');
+            }
+        });
+    });
+
     // IC Number formatting
     const icInput = document.getElementById('icNumber');
     if (icInput) {
