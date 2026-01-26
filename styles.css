@@ -2110,7 +2110,7 @@ footer p {
     .hero-cta .phone-info { color: var(--text-grey); }
 
     /* Features Pill - Mobile Large */
-    .features-pill { margin-top: 2rem; padding: 0.35rem; gap: 0.15rem; }
+    .features-pill { margin-top: 4rem; padding: 0.35rem; gap: 0.15rem; }
     .feature-item { padding: 0.5rem 0.8rem; font-size: 0.7rem; overflow: hidden; white-space: nowrap; }
     .feature-item .feature-content { gap: 0.3rem; }
     .feature-item .feature-content-white { gap: 0.3rem; }
@@ -2272,7 +2272,7 @@ footer p {
     .hero-cta .phone-info { font-size: 0.75rem; color: var(--text-grey); }
 
     /* Features Pill - Mobile Small */
-    .features-pill { margin-top: 1.5rem; padding: 0.25rem; gap: 0.1rem; border-radius: 40px; }
+    .features-pill { margin-top: 4rem; padding: 0.25rem; gap: 0.1rem; border-radius: 40px; }
     .feature-item { padding: 0.4rem 0.6rem; font-size: 0.6rem; border-radius: 35px; overflow: hidden; white-space: nowrap; }
     .feature-item .feature-content { gap: 0.25rem; }
     .feature-item .feature-content-white { gap: 0.25rem; }
