@@ -2504,16 +2504,7 @@ footer p {
     }
 
     .lightbox-nav {
-        font-size: 2rem;
-        padding: 0.8rem 1rem;
-    }
-
-    .lightbox-prev {
-        left: 10px;
-    }
-
-    .lightbox-next {
-        right: 10px;
+        display: none;
     }
 
     .lightbox-caption {
@@ -2529,16 +2520,7 @@ footer p {
     }
 
     .lightbox-nav {
-        font-size: 1.5rem;
-        padding: 0.6rem 0.8rem;
-    }
-
-    .lightbox-prev {
-        left: 5px;
-    }
-
-    .lightbox-next {
-        right: 5px;
+        display: none;
     }
 
     .lightbox-caption {

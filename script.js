@@ -438,6 +438,33 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    // Touch swipe for lightbox (mobile)
+    let lightboxStartX = 0;
+    let lightboxEndX = 0;
+
+    lightbox.addEventListener('touchstart', function(e) {
+        lightboxStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    lightbox.addEventListener('touchmove', function(e) {
+        lightboxEndX = e.touches[0].clientX;
+    }, { passive: true });
+
+    lightbox.addEventListener('touchend', function() {
+        const diffX = lightboxStartX - lightboxEndX;
+        const minSwipe = 50;
+
+        if (Math.abs(diffX) > minSwipe) {
+            if (diffX > 0) {
+                nextImage(); // Swipe left = next
+            } else {
+                prevImage(); // Swipe right = prev
+            }
+        }
+        lightboxStartX = 0;
+        lightboxEndX = 0;
+    }, { passive: true });
+
     // Features Pill Autoplay with Progress Animation
     const featureItems = document.querySelectorAll('.feature-item');
     let currentFeature = 0;
