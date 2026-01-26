@@ -95,13 +95,17 @@ document.addEventListener('DOMContentLoaded', function() {
         // Previous slide keluar ke kanan
         slides[prevIndex].classList.add('slide-right');
 
-        // New slide - set position dulu di kiri, then animate masuk
-        slides[currentSlide].classList.add('slide-left');
+        // New slide masuk dari kiri
+        slides[currentSlide].style.transition = 'none';
+        slides[currentSlide].style.transform = 'translateX(-100%)';
+        slides[currentSlide].style.opacity = '1';
 
-        // Force reflow untuk trigger animation
+        // Force reflow
         slides[currentSlide].offsetHeight;
 
-        slides[currentSlide].classList.remove('slide-left');
+        // Animate masuk ke tengah
+        slides[currentSlide].style.transition = '';
+        slides[currentSlide].style.transform = 'translateX(0)';
         slides[currentSlide].classList.add('active');
 
         // Update dots
@@ -112,6 +116,8 @@ document.addEventListener('DOMContentLoaded', function() {
         // Cleanup selepas transition selesai
         setTimeout(function() {
             slides[prevIndex].classList.remove('slide-right');
+            slides[currentSlide].style.transform = '';
+            slides[currentSlide].style.opacity = '';
         }, transitionDuration);
     }
 

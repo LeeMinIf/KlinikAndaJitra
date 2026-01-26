@@ -1,7 +1,7 @@
 // Form Page JavaScript
 
 // PENTING: Tukar URL ini dengan URL Google Apps Script anda
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzJlYd0YHUMPYlJ5PslsOIX9612xE2eG8kzdGCX8baaPqMznTlhP4t89P-x6S7fb-t4/exec';
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxU7ueXIOmf0TYXyt_3WUAuvPWK7uJTVZE-tVdVHGR22yn3SBJ0cUFfC2wjwWu60242/exec';
 
 document.addEventListener('DOMContentLoaded', function() {
     // Set minimum date for appointment (today)
@@ -28,39 +28,110 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // IC Number formatting
-    const icInput = document.getElementById('icNumber');
-    if (icInput) {
-        icInput.addEventListener('input', function(e) {
-            let value = e.target.value.replace(/\D/g, '');
-            if (value.length > 12) value = value.slice(0, 12);
+    // ID Type selection (IC or Passport)
+    const idTypeSelect = document.getElementById('idType');
+    const idNumberInput = document.getElementById('idNumber');
+    const idNumberLabel = document.getElementById('idNumberLabel');
+    const idNumberRow = document.getElementById('idNumberRow');
 
-            if (value.length > 6) {
-                value = value.slice(0, 6) + '-' + value.slice(6);
+    if (idTypeSelect && idNumberInput && idNumberLabel && idNumberRow) {
+        idTypeSelect.addEventListener('change', function() {
+            if (this.value === '') {
+                // Hide ID number field if no selection
+                idNumberRow.style.display = 'none';
+                idNumberInput.value = '';
+            } else if (this.value === 'passport') {
+                idNumberRow.style.display = 'block';
+                idNumberLabel.innerHTML = 'No. Passport <span class="required">*</span>';
+                idNumberInput.placeholder = 'A12345678';
+                idNumberInput.maxLength = 20;
+                idNumberInput.value = '';
+            } else {
+                idNumberRow.style.display = 'block';
+                idNumberLabel.innerHTML = 'No. Kad Pengenalan <span class="required">*</span>';
+                idNumberInput.placeholder = '990122-10-0523';
+                idNumberInput.maxLength = 14;
+                idNumberInput.value = '';
             }
-            if (value.length > 9) {
-                value = value.slice(0, 9) + '-' + value.slice(9);
-            }
+        });
 
-            e.target.value = value;
+        // ID Number formatting
+        idNumberInput.addEventListener('input', function(e) {
+            if (idTypeSelect.value === 'ic') {
+                // IC format: 990122-10-0523
+                const cursorPos = e.target.selectionStart;
+                const oldValue = e.target.value;
+                const oldLength = oldValue.length;
+
+                let value = oldValue.replace(/\D/g, '');
+                if (value.length > 12) value = value.slice(0, 12);
+
+                let formatted = '';
+                if (value.length > 6) {
+                    formatted = value.slice(0, 6) + '-' + value.slice(6);
+                } else {
+                    formatted = value;
+                }
+                if (formatted.replace(/-/g, '').length > 8) {
+                    const digits = formatted.replace(/-/g, '');
+                    formatted = digits.slice(0, 6) + '-' + digits.slice(6, 8) + '-' + digits.slice(8);
+                }
+
+                e.target.value = formatted;
+
+                // Restore cursor position
+                const newLength = formatted.length;
+                let newCursorPos = cursorPos + (newLength - oldLength);
+                if (newCursorPos < 0) newCursorPos = 0;
+                if (newCursorPos > newLength) newCursorPos = newLength;
+                e.target.setSelectionRange(newCursorPos, newCursorPos);
+            }
+            // Passport: no formatting, just allow alphanumeric
         });
     }
 
-    // Phone number formatting (format: 017-123 0987)
+    // Phone number formatting (format: 017-123 0987 or 011-1234 0876)
     const phoneInput = document.getElementById('phone');
     if (phoneInput) {
         phoneInput.addEventListener('input', function(e) {
-            let value = e.target.value.replace(/\D/g, '');
-            if (value.length > 10) value = value.slice(0, 10);
+            const cursorPos = e.target.selectionStart;
+            const oldValue = e.target.value;
+            const oldLength = oldValue.length;
 
-            if (value.length > 3) {
-                value = value.slice(0, 3) + '-' + value.slice(3);
-            }
-            if (value.length > 7) {
-                value = value.slice(0, 7) + ' ' + value.slice(7);
+            let value = oldValue.replace(/\D/g, '');
+
+            // 011 prefix allows 11 digits, others allow 10 digits
+            const is011 = value.startsWith('011');
+            const maxLength = is011 ? 11 : 10;
+            if (value.length > maxLength) value = value.slice(0, maxLength);
+
+            let formatted = value;
+            if (is011) {
+                // Format: 011-1234 0876
+                if (value.length > 3) {
+                    formatted = value.slice(0, 3) + '-' + value.slice(3);
+                }
+                if (value.length > 7) {
+                    formatted = value.slice(0, 3) + '-' + value.slice(3, 7) + ' ' + value.slice(7);
+                }
+            } else {
+                // Format: 017-123 0987
+                if (value.length > 3) {
+                    formatted = value.slice(0, 3) + '-' + value.slice(3);
+                }
+                if (value.length > 6) {
+                    formatted = value.slice(0, 3) + '-' + value.slice(3, 6) + ' ' + value.slice(6);
+                }
             }
 
-            e.target.value = value;
+            e.target.value = formatted;
+
+            // Restore cursor position
+            const newLength = formatted.length;
+            let newCursorPos = cursorPos + (newLength - oldLength);
+            if (newCursorPos < 0) newCursorPos = 0;
+            if (newCursorPos > newLength) newCursorPos = newLength;
+            e.target.setSelectionRange(newCursorPos, newCursorPos);
         });
     }
 
@@ -151,21 +222,28 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Get service type label
                 const serviceType = document.querySelector('input[name="serviceType"]:checked');
 
+                // Helper function to convert YYYY-MM-DD to DD-MM-YYYY
+                function formatDateDMY(dateStr) {
+                    if (!dateStr) return '';
+                    const [yyyy, mm, dd] = dateStr.split('-');
+                    return dd + '-' + mm + '-' + yyyy;
+                }
+
                 // Collect form data
                 const formData = {
                     refNumber: refNumber,
                     fullName: document.getElementById('fullName').value,
-                    icNumber: document.getElementById('icNumber').value,
+                    icNumber: document.getElementById('idNumber').value,
                     phone: document.getElementById('phone').value,
                     email: document.getElementById('email').value,
                     gender: document.getElementById('gender').value,
-                    dob: document.getElementById('dob').value,
+                    dob: formatDateDMY(document.getElementById('dob').value),
                     address: document.getElementById('address').value,
                     serviceType: serviceType ? serviceType.value : '',
                     symptoms: document.getElementById('symptoms').value,
                     hasInsurance: document.querySelector('input[name="hasInsurance"]:checked')?.value || 'tidak',
                     insuranceCompany: document.getElementById('insuranceCompany').value,
-                    appointmentDate: document.getElementById('appointmentDate').value,
+                    appointmentDate: formatDateDMY(document.getElementById('appointmentDate').value),
                     appointmentTime: document.getElementById('appointmentTime').value,
                     additionalNotes: document.getElementById('additionalNotes').value
                 };
@@ -304,7 +382,8 @@ function validateStep(step) {
     if (step === 1) {
         // Validate personal info
         const fullName = document.getElementById('fullName');
-        const icNumber = document.getElementById('icNumber');
+        const idType = document.getElementById('idType');
+        const idNumber = document.getElementById('idNumber');
         const phone = document.getElementById('phone');
         const email = document.getElementById('email');
         const gender = document.getElementById('gender');
@@ -317,11 +396,30 @@ function validateStep(step) {
             clearError(fullName);
         }
 
-        if (!icNumber.value.trim() || icNumber.value.replace(/\D/g, '').length !== 12) {
-            setError(icNumber, 'Sila masukkan No. IC yang sah (12 digit)');
+        // Validate ID type selection
+        if (!idType.value) {
+            setError(idType, 'Sila pilih jenis kad');
             isValid = false;
         } else {
-            clearError(icNumber);
+            clearError(idType);
+
+            // Validate ID based on type
+            if (idType.value === 'ic') {
+                if (!idNumber.value.trim() || idNumber.value.replace(/\D/g, '').length !== 12) {
+                    setError(idNumber, 'Sila masukkan No. IC yang sah (12 digit)');
+                    isValid = false;
+                } else {
+                    clearError(idNumber);
+                }
+            } else {
+                // Passport validation
+                if (!idNumber.value.trim() || idNumber.value.length < 5) {
+                    setError(idNumber, 'Sila masukkan No. Passport yang sah');
+                    isValid = false;
+                } else {
+                    clearError(idNumber);
+                }
+            }
         }
 
         if (!phone.value.trim() || phone.value.replace(/\D/g, '').length < 10) {
@@ -448,7 +546,7 @@ function clearError(element) {
     }
 }
 
-function updateTimeSlots() {
+async function updateTimeSlots() {
     const appointmentDateInput = document.getElementById('appointmentDate');
     const timeSlots = document.querySelectorAll('.time-slot');
 
@@ -460,12 +558,31 @@ function updateTimeSlots() {
     // Check if selected date is today
     const isToday = selectedDate.toDateString() === today.toDateString();
 
+    // Reset all slots first
     timeSlots.forEach(slot => {
-        slot.classList.remove('disabled');
+        slot.classList.remove('disabled', 'booked');
+        slot.title = '';
+    });
 
-        if (isToday) {
+    // Helper function to convert 12-hour format to 24-hour for comparison
+    function time12to24(time12) {
+        const [time, modifier] = time12.split(' ');
+        let [hours, minutes] = time.split(':').map(Number);
+
+        if (modifier === 'AM') {
+            if (hours === 12) hours = 0;
+        } else if (modifier === 'PM') {
+            if (hours !== 12) hours += 12;
+        }
+
+        return { hours, minutes };
+    }
+
+    // Disable past time slots if today
+    if (isToday) {
+        timeSlots.forEach(slot => {
             const slotTime = slot.dataset.time;
-            const [hours, minutes] = slotTime.split(':').map(Number);
+            const { hours, minutes } = time12to24(slotTime);
 
             // Create date object for the slot time
             const slotDateTime = new Date();
@@ -478,9 +595,32 @@ function updateTimeSlots() {
             // Disable if slot time has passed or within buffer
             if (slotDateTime <= bufferTime) {
                 slot.classList.add('disabled');
+                slot.title = 'Masa ini telah berlalu';
             }
+        });
+    }
+
+    // Fetch booked slots from Google Sheets
+    try {
+        // Convert YYYY-MM-DD to DD-MM-YYYY for API request
+        const [yyyy, mm, dd] = appointmentDateInput.value.split('-');
+        const dateForApi = dd + '-' + mm + '-' + yyyy;
+
+        const response = await fetch(`${GOOGLE_SCRIPT_URL}?date=${dateForApi}`);
+        const data = await response.json();
+
+        if (data.success && data.bookedSlots && data.bookedSlots.length > 0) {
+            timeSlots.forEach(slot => {
+                if (data.bookedSlots.includes(slot.dataset.time)) {
+                    slot.classList.add('disabled', 'booked');
+                    slot.title = 'Slot ini telah ditempah';
+                }
+            });
         }
-    });
+    } catch (error) {
+        console.log('Could not fetch booked slots:', error);
+        // Continue without disabling booked slots if fetch fails
+    }
 }
 
 function updateSummary() {
@@ -519,12 +659,8 @@ function updateSummary() {
     // Update time
     const appointmentTime = document.getElementById('appointmentTime');
     if (appointmentTime.value) {
-        // Convert 24h to 12h format
-        const [hours, minutes] = appointmentTime.value.split(':');
-        const hour = parseInt(hours);
-        const ampm = hour >= 12 ? 'PM' : 'AM';
-        const hour12 = hour % 12 || 12;
-        document.getElementById('summaryTime').textContent = `${hour12}:${minutes} ${ampm}`;
+        // Value is already in 12h format (e.g., "5:30 PM")
+        document.getElementById('summaryTime').textContent = appointmentTime.value;
     } else {
         document.getElementById('summaryTime').textContent = '-';
     }

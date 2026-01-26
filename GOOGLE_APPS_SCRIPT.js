@@ -49,7 +49,7 @@ function doPost(e) {
     }
 
     const rowData = [
-      new Date().toLocaleString('ms-MY', { timeZone: 'Asia/Kuala_Lumpur' }),
+      new Date().toLocaleString('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour12: true }),
       data.refNumber,
       data.fullName.toUpperCase(),
       data.icNumber,
@@ -69,7 +69,18 @@ function doPost(e) {
 
     // Insert data di baris 2 (selepas header) supaya data terbaru di atas
     sheet.insertRowBefore(2);
-    sheet.getRange(2, 1, 1, rowData.length).setValues([rowData]);
+    const dataRange = sheet.getRange(2, 1, 1, rowData.length);
+    dataRange.setValues([rowData]);
+
+    // Force text format untuk kolum tarikh dan masa supaya tidak auto-convert
+    const dobColumnIndex = HEADERS.indexOf('Tarikh Lahir') + 1;
+    const appointmentDateColumnIndex = HEADERS.indexOf('Tarikh Temujanji') + 1;
+    const appointmentTimeColumnIndex = HEADERS.indexOf('Masa Temujanji') + 1;
+
+    sheet.getRange(2, dobColumnIndex).setNumberFormat('@');
+    sheet.getRange(2, appointmentDateColumnIndex).setNumberFormat('@');
+    sheet.getRange(2, appointmentTimeColumnIndex).setNumberFormat('@');
+
     sheet.autoResizeColumns(1, HEADERS.length);
 
     // Hantar email notifikasi ke klinik
@@ -197,9 +208,68 @@ Klinik Anda 24 Jam Jitra
   });
 }
 
-// Fungsi untuk test
+// Fungsi untuk mendapatkan slot masa yang telah ditempah
 function doGet(e) {
-  return ContentService
-    .createTextOutput(JSON.stringify({ status: 'OK', message: 'Klinik Anda Appointment API is running' }))
-    .setMimeType(ContentService.MimeType.JSON);
+  try {
+    // Check if date parameter is provided
+    if (e && e.parameter && e.parameter.date) {
+      const requestedDate = e.parameter.date;
+      const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+      const sheet = ss.getSheetByName(SHEET_NAME);
+
+      if (!sheet || sheet.getLastRow() < 2) {
+        return ContentService
+          .createTextOutput(JSON.stringify({ success: true, bookedSlots: [] }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+
+      // Get all data (excluding header)
+      const data = sheet.getRange(2, 1, sheet.getLastRow() - 1, HEADERS.length).getValues();
+
+      // Find column indexes
+      const dateColumnIndex = HEADERS.indexOf('Tarikh Temujanji');
+      const timeColumnIndex = HEADERS.indexOf('Masa Temujanji');
+
+      // Filter booked slots for the requested date
+      const bookedSlots = [];
+      data.forEach(row => {
+        // Format date to DD-MM-YYYY string for comparison
+        let rowDate = row[dateColumnIndex];
+        if (rowDate instanceof Date) {
+          const dd = String(rowDate.getDate()).padStart(2, '0');
+          const mm = String(rowDate.getMonth() + 1).padStart(2, '0');
+          const yyyy = rowDate.getFullYear();
+          rowDate = dd + '-' + mm + '-' + yyyy;
+        }
+
+        if (rowDate === requestedDate) {
+          // Format time to 12-hour format (e.g., "2:30 PM")
+          let timeValue = row[timeColumnIndex];
+          if (timeValue instanceof Date) {
+            let hours = timeValue.getHours();
+            const minutes = String(timeValue.getMinutes()).padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            if (hours === 0) hours = 12;
+            timeValue = hours + ':' + minutes + ' ' + ampm;
+          }
+          bookedSlots.push(timeValue);
+        }
+      });
+
+      return ContentService
+        .createTextOutput(JSON.stringify({ success: true, bookedSlots: bookedSlots }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // Default response if no date parameter
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'OK', message: 'Klinik Anda Appointment API is running' }))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch (error) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ success: false, message: error.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
 }
