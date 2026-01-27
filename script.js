@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentSlide = 0;
     const slideInterval = 4000; // 4 seconds
     const transitionDuration = 500; // 0.5s dalam milliseconds
+    let isAnimating = false; // Lock untuk elak klik laju-laju
 
     // Reset semua slides ke state asal
     function resetAllSlides() {
@@ -48,6 +49,9 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function nextSlide() {
+        if (isAnimating) return;
+        isAnimating = true;
+
         const prevIndex = currentSlide;
         currentSlide++;
         if (currentSlide >= slides.length) {
@@ -75,10 +79,14 @@ document.addEventListener('DOMContentLoaded', function() {
         // Cleanup selepas transition selesai
         setTimeout(function() {
             slides[prevIndex].classList.remove('slide-left');
+            isAnimating = false;
         }, transitionDuration);
     }
 
     function prevSlide() {
+        if (isAnimating) return;
+        isAnimating = true;
+
         const prevIndex = currentSlide;
         currentSlide--;
         if (currentSlide < 0) {
@@ -118,6 +126,7 @@ document.addEventListener('DOMContentLoaded', function() {
             slides[prevIndex].classList.remove('slide-right');
             slides[currentSlide].style.transform = '';
             slides[currentSlide].style.opacity = '';
+            isAnimating = false;
         }, transitionDuration);
     }
 
@@ -257,20 +266,58 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const deltaX = currentX - startX;
 
-        // Reset inline styles first
-        resetSlidePositions();
-
         if (Math.abs(deltaX) > minSwipeDistance) {
             if (deltaX < 0) {
                 // Swipe kiri - next slide
+                resetSlidePositions();
                 nextSlide();
             } else {
-                // Swipe kanan - previous slide
-                prevSlide();
+                // Swipe kanan - previous slide (smooth transition)
+                const prevIndex = currentSlide;
+                const newIndex = currentSlide <= 0 ? slides.length - 1 : currentSlide - 1;
+
+                // Enable transition untuk animate dari position semasa
+                slides.forEach(function(slide) {
+                    slide.style.transition = 'transform 0.3s ease-out';
+                });
+
+                // Animate ke position akhir
+                slides[prevIndex].style.transform = 'translateX(100%)';
+                slides[newIndex].style.transform = 'translateX(0)';
+                slides[newIndex].classList.add('active');
+
+                // Update state
+                currentSlide = newIndex;
+
+                // Update dots
+                dots.forEach(function(dot, index) {
+                    dot.classList.toggle('active', index === currentSlide);
+                });
+
+                // Cleanup selepas transition
+                setTimeout(function() {
+                    slides.forEach(function(slide) {
+                        slide.style.transition = '';
+                        slide.style.transform = '';
+                        slide.classList.remove('drag-visible');
+                    });
+                    slides[prevIndex].classList.remove('active');
+                    resetAllSlides();
+                }, 300);
             }
         } else {
             // Jika tak cukup swipe distance, reset ke slide semasa
-            resetAllSlides();
+            slides.forEach(function(slide) {
+                slide.style.transition = 'transform 0.3s ease-out';
+            });
+            slides[currentSlide].style.transform = 'translateX(0)';
+
+            setTimeout(function() {
+                resetSlidePositions();
+                slides.forEach(function(slide) {
+                    slide.style.transition = '';
+                });
+            }, 300);
         }
 
         resetAutoSlide();
