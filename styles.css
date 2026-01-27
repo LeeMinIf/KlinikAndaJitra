@@ -265,7 +265,7 @@ header {
 }
 
 /* Gradient gelap di sebelah kiri untuk slide 1 */
-.hero-slide:first-child::before {
+.hero-slide-1::before {
     content: '';
     position: absolute;
     top: 0;
@@ -278,7 +278,7 @@ header {
 }
 
 /* Gradient gelap dari bawah untuk slide 2 */
-.hero-slide:nth-child(2)::before {
+.hero-slide-2::before {
     content: '';
     position: absolute;
     bottom: 0;
@@ -291,7 +291,7 @@ header {
 }
 
 /* Gradient gelap dari kanan untuk slide 3 */
-.hero-slide:nth-child(3)::before {
+.hero-slide-3::before {
     content: '';
     position: absolute;
     top: 0;
