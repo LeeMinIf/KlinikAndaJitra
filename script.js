@@ -383,12 +383,6 @@ document.addEventListener('DOMContentLoaded', function() {
         document.body.style.overflow = 'hidden';
     }
 
-    // Close lightbox
-    function closeLightbox() {
-        lightbox.classList.remove('active');
-        document.body.style.overflow = '';
-    }
-
     // Update lightbox image
     function updateLightboxImage() {
         const album = galleryAlbums[currentAlbumIndex];
@@ -426,16 +420,17 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Close button only
-    lightboxClose.addEventListener('click', closeLightbox);
-
     // Navigation buttons
     lightboxNext.addEventListener('click', nextImage);
     lightboxPrev.addEventListener('click', prevImage);
 
+    // Flag untuk detect jenis lightbox
+    let isInfographicLightbox = false;
+
     // Keyboard navigation (arrow keys only, no Escape)
     document.addEventListener('keydown', function(e) {
         if (!lightbox.classList.contains('active')) return;
+        if (isInfographicLightbox) return; // Skip untuk infographic
 
         if (e.key === 'ArrowRight') {
             nextImage();
@@ -457,6 +452,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }, { passive: true });
 
     lightbox.addEventListener('touchend', function() {
+        if (isInfographicLightbox) return; // Skip untuk infographic
+
         const diffX = lightboxStartX - lightboxEndX;
         const minSwipe = 50;
 
@@ -470,6 +467,48 @@ document.addEventListener('DOMContentLoaded', function() {
         lightboxStartX = 0;
         lightboxEndX = 0;
     }, { passive: true });
+
+    // Infographic Card Lightbox
+    const infographicCard = document.querySelector('.infographic-card');
+    if (infographicCard) {
+        infographicCard.style.cursor = 'pointer';
+        infographicCard.addEventListener('click', function() {
+            // Cari gambar yang visible (desktop atau mobile)
+            const desktopImg = infographicCard.querySelector('.infographic-desktop');
+            const mobileImg = infographicCard.querySelector('.infographic-mobile');
+
+            let imgSrc = '';
+            if (window.innerWidth <= 480 && mobileImg) {
+                imgSrc = mobileImg.src;
+            } else if (desktopImg) {
+                imgSrc = desktopImg.src;
+            }
+
+            if (imgSrc) {
+                isInfographicLightbox = true;
+                lightboxImg.src = imgSrc;
+                lightboxImg.alt = 'Infographic Klinik Anda';
+                lightboxCaption.textContent = 'Infographic Klinik Anda';
+                lightboxCounter.textContent = '';
+                // Hide nav buttons untuk infographic
+                lightboxPrev.style.display = 'none';
+                lightboxNext.style.display = 'none';
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        });
+    }
+
+    // Close lightbox function
+    function closeLightboxFn() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+        lightboxPrev.style.display = '';
+        lightboxNext.style.display = '';
+        isInfographicLightbox = false;
+    }
+
+    lightboxClose.addEventListener('click', closeLightboxFn);
 
     // Features Pill Autoplay with Progress Animation
     const featureItems = document.querySelectorAll('.feature-item');
