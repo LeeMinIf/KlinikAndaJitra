@@ -473,15 +473,25 @@ document.addEventListener('DOMContentLoaded', function() {
     if (infographicCard) {
         infographicCard.style.cursor = 'pointer';
         infographicCard.addEventListener('click', function() {
-            // Cari gambar yang visible (desktop atau mobile)
-            const desktopImg = infographicCard.querySelector('.infographic-desktop');
-            const mobileImg = infographicCard.querySelector('.infographic-mobile');
-
+            // Cari gambar yang visible mengikut breakpoint
+            const width = window.innerWidth;
             let imgSrc = '';
-            if (window.innerWidth <= 480 && mobileImg) {
-                imgSrc = mobileImg.src;
-            } else if (desktopImg) {
-                imgSrc = desktopImg.src;
+
+            if (width <= 480) {
+                const img = infographicCard.querySelector('.infographic-mobile-small');
+                if (img) imgSrc = img.src;
+            } else if (width <= 767) {
+                const img = infographicCard.querySelector('.infographic-mobile-large');
+                if (img) imgSrc = img.src;
+            } else if (width <= 1023) {
+                const img = infographicCard.querySelector('.infographic-tablet-portrait');
+                if (img) imgSrc = img.src;
+            } else if (width <= 1199) {
+                const img = infographicCard.querySelector('.infographic-tablet-landscape');
+                if (img) imgSrc = img.src;
+            } else {
+                const img = infographicCard.querySelector('.infographic-desktop');
+                if (img) imgSrc = img.src;
             }
 
             if (imgSrc) {
