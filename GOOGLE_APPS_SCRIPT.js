@@ -49,9 +49,9 @@ function doPost(e) {
     }
 
     const rowData = [
-      new Date().toLocaleString('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour12: true }),
+      formatDateTime12h(new Date()),
       data.refNumber,
-      data.fullName.toUpperCase(),
+      data.fullName,
       data.icNumber,
       data.phone,
       data.email || '-',
@@ -86,8 +86,10 @@ function doPost(e) {
     // Hantar email notifikasi ke klinik
     if (NOTIFY_EMAIL) sendClinicNotification(data);
 
-    // Hantar email konfirmasi ke pesakit (jika ada email)
-    if (data.email) sendPatientConfirmation(data);
+    // Hantar email konfirmasi ke pesakit (jika ada email dan bukan email klinik)
+    if (data.email && data.email.toLowerCase() !== NOTIFY_EMAIL.toLowerCase()) {
+      sendPatientConfirmation(data);
+    }
 
     return ContentService
       .createTextOutput(JSON.stringify({ success: true, message: 'Data saved successfully' }))
@@ -100,9 +102,30 @@ function doPost(e) {
   }
 }
 
-// Convert 24h to 12h format with AM/PM
-function formatTime12h(time24) {
-  const [hours, minutes] = time24.split(':').map(Number);
+// Format tarikh dan masa dalam 12 jam dengan AM/PM (timezone Malaysia)
+function formatDateTime12h(date) {
+  // Guna Utilities.formatDate untuk timezone Malaysia
+  const dateStr = Utilities.formatDate(date, 'Asia/Kuala_Lumpur', 'dd/MM/yyyy');
+  const hour24 = parseInt(Utilities.formatDate(date, 'Asia/Kuala_Lumpur', 'HH'));
+  const minutes = Utilities.formatDate(date, 'Asia/Kuala_Lumpur', 'mm');
+  const seconds = Utilities.formatDate(date, 'Asia/Kuala_Lumpur', 'ss');
+
+  const ampm = hour24 >= 12 ? 'PM' : 'AM';
+  let hour12 = hour24 % 12;
+  if (hour12 === 0) hour12 = 12;
+
+  return `${dateStr}, ${hour12}:${minutes}:${seconds} ${ampm}`;
+}
+
+// Convert time to 12h format with AM/PM
+function formatTime12h(timeStr) {
+  // Jika sudah dalam format 12-hour (contoh: "2:00 PM"), return terus
+  if (timeStr.includes('AM') || timeStr.includes('PM')) {
+    return timeStr;
+  }
+
+  // Parse 24-hour format (contoh: "14:00")
+  const [hours, minutes] = timeStr.split(':').map(Number);
   const ampm = hours >= 12 ? 'PM' : 'AM';
   const hour12 = hours % 12 || 12;
   return `${hour12}:${minutes.toString().padStart(2, '0')} ${ampm}`;

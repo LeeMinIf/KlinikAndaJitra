@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 idNumberRow.style.display = 'block';
                 idNumberLabel.innerHTML = 'No. Passport <span class="required">*</span>';
                 idNumberInput.placeholder = 'A12345678';
-                idNumberInput.maxLength = 20;
+                idNumberInput.maxLength = 10;
                 idNumberInput.value = '';
             } else {
                 idNumberRow.style.display = 'block';
@@ -85,8 +85,24 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (newCursorPos < 0) newCursorPos = 0;
                 if (newCursorPos > newLength) newCursorPos = newLength;
                 e.target.setSelectionRange(newCursorPos, newCursorPos);
+            } else if (idTypeSelect.value === 'passport') {
+                // Passport: auto uppercase
+                const cursorPos = e.target.selectionStart;
+                e.target.value = e.target.value.toUpperCase();
+                e.target.setSelectionRange(cursorPos, cursorPos);
             }
-            // Passport: no formatting, just allow alphanumeric
+        });
+    }
+
+    // Full name auto capitalize first letter of each word
+    const fullNameInput = document.getElementById('fullName');
+    if (fullNameInput) {
+        fullNameInput.addEventListener('input', function(e) {
+            const cursorPos = e.target.selectionStart;
+            e.target.value = e.target.value
+                .toLowerCase()
+                .replace(/(?:^|\s)\S/g, function(char) { return char.toUpperCase(); });
+            e.target.setSelectionRange(cursorPos, cursorPos);
         });
     }
 
@@ -668,6 +684,7 @@ function updateSummary() {
 
 function closeModal() {
     document.getElementById('successModal').classList.remove('active');
+    location.reload();
 }
 
 // Close modal on overlay click
