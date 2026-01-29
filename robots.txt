@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /img/Defdesktop/
+
+Sitemap: https://klinikandajitra.com/sitemap.xml
