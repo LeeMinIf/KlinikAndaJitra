@@ -1,6 +1,6 @@
 const SPREADSHEET_ID = "1SN0ktJ9IeU4te2AdVytK8Zl7LZV8XLRQRPzPDwRmw6Q";
 const SHEET_NAME = "Temujanji_1";
-const NOTIFY_EMAIL = "info@rubix.com.my";
+const NOTIFY_EMAIL = "klinikandajitra@gmail.com";
 
 // Header columns
 const HEADERS = [
