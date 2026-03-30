@@ -1,6 +1,6 @@
 const SPREADSHEET_ID = "1SN0ktJ9IeU4te2AdVytK8Zl7LZV8XLRQRPzPDwRmw6Q";
 const SHEET_NAME = "Temujanji_1";
-const NOTIFY_EMAIL = "klinikandajitra@gmail.com";
+const NOTIFY_EMAIL = ["klinikandajitra@gmail.com", "info@rubix.com.my"];
 
 // Header columns
 const HEADERS = [
@@ -87,7 +87,7 @@ function doPost(e) {
     if (NOTIFY_EMAIL) sendClinicNotification(data);
 
     // Hantar email konfirmasi ke pesakit (jika ada email dan bukan email klinik)
-    if (data.email && data.email.toLowerCase() !== NOTIFY_EMAIL.toLowerCase()) {
+    if (data.email && !NOTIFY_EMAIL.map(e => e.toLowerCase()).includes(data.email.toLowerCase())) {
       sendPatientConfirmation(data);
     }
 
@@ -172,7 +172,7 @@ Email ini dijana secara automatik oleh sistem temujanji Klinik Anda 24 Jam Jitra
   `;
 
   MailApp.sendEmail({
-    to: NOTIFY_EMAIL,
+    to: NOTIFY_EMAIL.join(','),
     subject: subject,
     body: body
   });
