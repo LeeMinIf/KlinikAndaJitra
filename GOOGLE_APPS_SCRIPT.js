@@ -142,39 +142,45 @@ function sendClinicNotification(data) {
   };
 
   const timeFormatted = formatTime12h(data.appointmentTime);
-  const subject = `TEMUJANJI BARU KLINIK ANDA 24 JAM JITRA - ${data.refNumber}`;
+  const subject = `Temujanji Baru - Klinik Anda 24 Jam Jitra [${data.refNumber}]`;
 
-  const body = `
-No. Rujukan: ${data.refNumber}
-
-MAKLUMAT PESAKIT
-----------------
-Nama: ${data.fullName}
-No. IC: ${data.icNumber}
-No. Telefon: ${data.phone}
-Email: ${data.email || 'Tiada'}
-Jantina: ${data.gender === 'lelaki' ? 'Lelaki' : 'Perempuan'}
-Tarikh Lahir: ${data.dob}
-Alamat: ${data.address || 'Tiada'}
-
-MAKLUMAT TEMUJANJI
-------------------
-Perkhidmatan: ${serviceLabels[data.serviceType] || data.serviceType}
-Tarikh: ${data.appointmentDate}
-Masa: ${timeFormatted}
-
-Gejala/Masalah: ${data.symptoms || 'Tiada'}
-Insurans: ${data.hasInsurance === 'ya' ? 'Ya - ' + (data.insuranceCompany || 'Tidak dinyatakan') : 'Tidak'}
-Nota Tambahan: ${data.additionalNotes || 'Tiada'}
-
-========================
-Email ini dijana secara automatik oleh sistem temujanji Klinik Anda 24 Jam Jitra.
-  `;
+  const htmlBody = `
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+  <div style="background-color: #1a237e; color: #ffffff; padding: 16px 24px; border-radius: 8px 8px 0 0;">
+    <h2 style="margin: 0;">Temujanji Baru Diterima</h2>
+    <p style="margin: 4px 0 0; font-size: 14px;">No. Rujukan: ${data.refNumber}</p>
+  </div>
+  <div style="border: 1px solid #e0e0e0; border-top: none; padding: 24px; border-radius: 0 0 8px 8px;">
+    <h3 style="color: #1a237e; margin-top: 0;">Maklumat Pesakit</h3>
+    <table style="width: 100%; border-collapse: collapse;">
+      <tr><td style="padding: 6px 0; color: #666;">Nama</td><td style="padding: 6px 0;"><strong>${data.fullName}</strong></td></tr>
+      <tr><td style="padding: 6px 0; color: #666;">No. IC</td><td style="padding: 6px 0;">${data.icNumber}</td></tr>
+      <tr><td style="padding: 6px 0; color: #666;">No. Telefon</td><td style="padding: 6px 0;">${data.phone}</td></tr>
+      <tr><td style="padding: 6px 0; color: #666;">Email</td><td style="padding: 6px 0;">${data.email || 'Tiada'}</td></tr>
+      <tr><td style="padding: 6px 0; color: #666;">Jantina</td><td style="padding: 6px 0;">${data.gender === 'lelaki' ? 'Lelaki' : 'Perempuan'}</td></tr>
+      <tr><td style="padding: 6px 0; color: #666;">Tarikh Lahir</td><td style="padding: 6px 0;">${data.dob}</td></tr>
+      <tr><td style="padding: 6px 0; color: #666;">Alamat</td><td style="padding: 6px 0;">${data.address || 'Tiada'}</td></tr>
+    </table>
+    <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 16px 0;">
+    <h3 style="color: #1a237e;">Maklumat Temujanji</h3>
+    <table style="width: 100%; border-collapse: collapse;">
+      <tr><td style="padding: 6px 0; color: #666;">Perkhidmatan</td><td style="padding: 6px 0;"><strong>${serviceLabels[data.serviceType] || data.serviceType}</strong></td></tr>
+      <tr><td style="padding: 6px 0; color: #666;">Tarikh</td><td style="padding: 6px 0;"><strong>${data.appointmentDate}</strong></td></tr>
+      <tr><td style="padding: 6px 0; color: #666;">Masa</td><td style="padding: 6px 0;"><strong>${timeFormatted}</strong></td></tr>
+      <tr><td style="padding: 6px 0; color: #666;">Gejala/Masalah</td><td style="padding: 6px 0;">${data.symptoms || 'Tiada'}</td></tr>
+      <tr><td style="padding: 6px 0; color: #666;">Insurans</td><td style="padding: 6px 0;">${data.hasInsurance === 'ya' ? 'Ya - ' + (data.insuranceCompany || 'Tidak dinyatakan') : 'Tidak'}</td></tr>
+      <tr><td style="padding: 6px 0; color: #666;">Nota Tambahan</td><td style="padding: 6px 0;">${data.additionalNotes || 'Tiada'}</td></tr>
+    </table>
+    <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 16px 0;">
+    <p style="font-size: 12px; color: #999; margin-bottom: 0;">Email ini dijana secara automatik oleh sistem temujanji Klinik Anda 24 Jam Jitra.</p>
+  </div>
+</div>`;
 
   MailApp.sendEmail({
     to: NOTIFY_EMAIL.join(','),
     subject: subject,
-    body: body
+    htmlBody: htmlBody,
+    name: 'Klinik Anda 24 Jam Jitra'
   });
 }
 
