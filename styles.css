@@ -274,6 +274,7 @@ header {
     height: 100%;
     background: linear-gradient(to right, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.6) 80%, transparent 100%);
     z-index: 5;
+    display: none;
     pointer-events: none;
 }
 
@@ -287,6 +288,7 @@ header {
     height: 70%;
     background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.6) 80%, transparent 100%);
     z-index: 5;
+    display: none;
     pointer-events: none;
 }
 
@@ -300,6 +302,7 @@ header {
     height: 100%;
     background: linear-gradient(to left, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.6) 80%, transparent 100%);
     z-index: 5;
+    display: none;
     pointer-events: none;
 }
 
@@ -879,6 +882,35 @@ header {
     height: 6px;
     background: #c62828;
     border-radius: 50%;
+}
+
+.service-sublist {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0.3rem -1rem;
+}
+
+.service-sublist li {
+    position: relative;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #555;
+    margin-bottom: 0.35rem;
+    padding-left: 1.5rem;
+}
+
+.service-sublist li::before {
+    content: '🩺';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: auto;
+    height: auto;
+    background: none;
+    border-radius: 0;
+    font-size: 0.85rem;
+    line-height: 1;
 }
 
 /* --- TESTIMONIAL SECTION --- */
@@ -2005,10 +2037,10 @@ footer p {
     .infographic-tablet-landscape { display: block; }
 
     /* Hero Slide - Tablet Landscape Images */
-    .hero-slide-1 { background-image: url('../img/Landtab/1.png') !important; }
-    .hero-slide-2 { background-image: url('../img/Landtab/2.png') !important; }
-    .hero-slide-3 { background-image: url('../img/Landtab/3.png') !important; }
-    .hero-slide-4 { background-image: url('../img/Landtab/4.png') !important; }
+    .hero-slide-1 { background-image: url('../img/april2026/main1100x550.svg') !important; }
+    .hero-slide-2 { background-image: url('../img/april2026/second1100x550.svg') !important; }
+    .hero-slide-3 { background-image: url('../img/april2026/third1100x550.svg') !important; }
+    .hero-slide-4 { background-image: url('../img/april2026/last1100x550.svg') !important; }
 
     .hero-info { padding: 3rem 5%; }
     .hero-info h1 { font-size: 2.5rem; }
@@ -2051,10 +2083,10 @@ footer p {
     .infographic-tablet-portrait { display: block; }
 
     /* Hero Slide - Tablet Portrait Images */
-    .hero-slide-1 { background-image: url('../img/Porttab/1.png') !important; }
-    .hero-slide-2 { background-image: url('../img/Porttab/2.png') !important; }
-    .hero-slide-3 { background-image: url('../img/Porttab/3.png') !important; }
-    .hero-slide-4 { background-image: url('../img/Porttab/4.png') !important; }
+    .hero-slide-1 { background-image: url('../img/april2026/main900x450.svg') !important; }
+    .hero-slide-2 { background-image: url('../img/april2026/second900x450.svg') !important; }
+    .hero-slide-3 { background-image: url('../img/april2026/third900x450.svg') !important; }
+    .hero-slide-4 { background-image: url('../img/april2026/last900x450.svg') !important; }
 
     /* Hero Overlay - Tablet */
     .hero-overlay-content { max-width: 350px; left: 4%; }
@@ -2155,10 +2187,10 @@ footer p {
     .infographic-mobile-large { display: block; }
 
     /* Hero Slide - Mobile Large Images */
-    .hero-slide-1 { background-image: url('../img/Lmobile/1.png') !important; }
-    .hero-slide-2 { background-image: url('../img/Lmobile/2.png') !important; }
-    .hero-slide-3 { background-image: url('../img/Lmobile/3.png') !important; }
-    .hero-slide-4 { background-image: url('../img/Lmobile/4.png') !important; }
+    .hero-slide-1 { background-image: url('../img/april2026/main600x400.svg') !important; }
+    .hero-slide-2 { background-image: url('../img/april2026/second600x400.svg') !important; }
+    .hero-slide-3 { background-image: url('../img/april2026/third600x400.svg') !important; }
+    .hero-slide-4 { background-image: url('../img/april2026/last600x400.svg') !important; }
 
     .hero-dots .dot { width: 10px; height: 10px; }
 
@@ -2309,10 +2341,10 @@ footer p {
     .infographic-mobile-small { display: block; }
 
     /* Hero Slide - Mobile Small Images */
-    .hero-slide-1 { background-image: url('../img/Smobile/1.png') !important; }
-    .hero-slide-2 { background-image: url('../img/Smobile/2.png') !important; }
-    .hero-slide-3 { background-image: url('../img/Smobile/3.png') !important; }
-    .hero-slide-4 { background-image: url('../img/Smobile/4.png') !important; }
+    .hero-slide-1 { background-image: url('../img/april2026/main400x267.svg') !important; }
+    .hero-slide-2 { background-image: url('../img/april2026/second400x267.svg') !important; }
+    .hero-slide-3 { background-image: url('../img/april2026/third400x267.svg') !important; }
+    .hero-slide-4 { background-image: url('../img/april2026/last400x267.svg') !important; }
 
     .hero-dots { bottom: 12px; gap: 8px; }
     .hero-dots .dot { width: 8px; height: 8px; }
