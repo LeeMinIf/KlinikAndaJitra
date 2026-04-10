@@ -659,11 +659,90 @@ header {
 }
 
 /* Default: Desktop */
+.infographic-tv { display: none; }
 .infographic-desktop { display: block; }
 .infographic-tablet-landscape { display: none; }
 .infographic-tablet-portrait { display: none; }
 .infographic-mobile-large { display: none; }
 .infographic-mobile-small { display: none; }
+
+/* Poster Slider */
+.poster-slider {
+    position: relative;
+    width: 100%;
+}
+
+.poster-track {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.poster-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.poster-slide.active {
+    position: relative;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.poster-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 1.2rem;
+}
+
+.poster-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ccc;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.poster-dot.active {
+    background: #1a237e;
+    transform: scale(1.2);
+}
+
+.poster-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2.5rem;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 15;
+    transition: color 0.3s ease, transform 0.3s ease;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    display: none;
+}
+
+@media (min-width: 1200px) {
+    .poster-nav {
+        display: block;
+    }
+}
+
+.poster-nav:hover {
+    color: #c62828;
+    transform: translateY(-50%) scale(1.2);
+}
+
+.poster-prev { left: 20px; }
+.poster-next { right: 20px; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; }
 
@@ -1971,7 +2050,9 @@ footer p {
     .btn-primary { padding: 1rem 3rem; font-size: 1.1rem; }
 
     .hero-card { width: 90%; max-width: 1800px; border-radius: 40px; }
-    .infographic-card { max-width: 1400px; aspect-ratio: 1.6 / 1;}
+    .infographic-card { max-width: 1400px; aspect-ratio: 1.6 / 1; }
+    .infographic-tv { display: block; }
+    .infographic-desktop { display: none; }
     .hero-info { padding: 5rem 5%; }
     .hero-info h1 { font-size: 4rem; }
     .hero-info p { font-size: 1.4rem; max-width: 800px; }
