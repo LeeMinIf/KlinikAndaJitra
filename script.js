@@ -1344,3 +1344,115 @@ document.addEventListener('keydown', function(e) {
         closeLegalModal();
     }
 });
+
+// Poster Slider
+(function() {
+    const slides = document.querySelectorAll('.poster-slide');
+    const dots = document.querySelectorAll('.poster-dot');
+    if (slides.length === 0) return;
+
+    let currentPoster = 0;
+    let posterInterval;
+    const posterDelay = 6000;
+
+    var isAnimating = false;
+
+    function showPoster(index, direction) {
+        if (index === currentPoster || isAnimating) return;
+        isAnimating = true;
+
+        var oldSlide = slides[currentPoster];
+        var newSlide = slides[index];
+
+        if (!direction) {
+            direction = index > currentPoster ? 'left' : 'right';
+            if (currentPoster === slides.length - 1 && index === 0) direction = 'left';
+            if (currentPoster === 0 && index === slides.length - 1) direction = 'right';
+        }
+
+        // Old slide jadi absolute supaya takde double height
+        oldSlide.style.position = 'absolute';
+
+        // New slide ready
+        newSlide.classList.add('active');
+        newSlide.style.opacity = '0';
+        newSlide.offsetHeight;
+
+        // Crossfade
+        oldSlide.style.transition = 'opacity 0.5s ease-out';
+        newSlide.style.transition = 'opacity 0.5s ease-out';
+        newSlide.style.opacity = '1';
+        oldSlide.style.opacity = '0';
+
+        setTimeout(function() {
+            oldSlide.classList.remove('active');
+            oldSlide.style.transition = '';
+            oldSlide.style.opacity = '';
+            oldSlide.style.position = '';
+            newSlide.style.transition = '';
+            newSlide.style.opacity = '';
+            isAnimating = false;
+        }, 500);
+
+        dots[currentPoster].classList.remove('active');
+        dots[index].classList.add('active');
+        currentPoster = index;
+    }
+
+    function nextPoster() {
+        showPoster((currentPoster + 1) % slides.length, 'left');
+    }
+
+    function startPosterAutoplay() {
+        posterInterval = setInterval(nextPoster, posterDelay);
+    }
+
+    dots.forEach(function(dot) {
+        dot.addEventListener('click', function() {
+            clearInterval(posterInterval);
+            showPoster(parseInt(this.dataset.index));
+            startPosterAutoplay();
+        });
+    });
+
+    // Prev/Next buttons
+    var prevBtn = document.getElementById('poster-prev');
+    var nextBtn = document.getElementById('poster-next');
+    if (prevBtn) {
+        prevBtn.addEventListener('click', function() {
+            clearInterval(posterInterval);
+            showPoster((currentPoster - 1 + slides.length) % slides.length, 'right');
+            startPosterAutoplay();
+        });
+    }
+    if (nextBtn) {
+        nextBtn.addEventListener('click', function() {
+            clearInterval(posterInterval);
+            nextPoster();
+            startPosterAutoplay();
+        });
+    }
+
+    // Swipe support
+    var posterSlider = document.querySelector('.poster-slider');
+    if (posterSlider) {
+        var touchStartX = 0;
+        posterSlider.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        posterSlider.addEventListener('touchend', function(e) {
+            var diff = touchStartX - e.changedTouches[0].screenX;
+            if (Math.abs(diff) > 50) {
+                clearInterval(posterInterval);
+                if (diff > 0) {
+                    showPoster((currentPoster + 1) % slides.length, 'left');
+                } else {
+                    showPoster((currentPoster - 1 + slides.length) % slides.length, 'right');
+                }
+                startPosterAutoplay();
+            }
+        });
+    }
+
+    startPosterAutoplay();
+})();
